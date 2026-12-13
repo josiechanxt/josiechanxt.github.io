@@ -1726,7 +1726,7 @@
 
       <!-- Hero Text Branding Area -->
       <div class="hero-changi-section">
-        <h1 class="hero-changi-title">Changi Airport Baggage Delivery 2.0</h1>
+        <h1 class="hero-changi-title">Changi Airport: Baggage</br> Delivery Portal 2.0</h1>
         <div class="row justify-content-center pb-2 pt-2 mx-0">
           <div class="tag-container">
             <span class="tag" style="background: #ffffff; color: #af4586"
@@ -2409,8 +2409,8 @@
               View other works 👀
             </h3>
             <div class="d-flex gap-3 other-works-list">
-              <a href="Changi Airport.html" class="btn btn-outline-work">Changi Airport: Baggage Delivery Portal v2.0</a>
-              <a href="MandaiX.html" class="btn btn-outline-work">Mandai X: Validating Ranger Buddies App Features</a>
+              <a href="Changi Airport.html" class="btn btn-outline-work">Changi Airport: Baggage Delivery Portal 2.0</a>
+              <a href="MandaiX.html" class="btn btn-outline-work">Mandai X: Creation of Co-Explorer Feature</a>
               <a href="GovTech.html" class="btn btn-outline-work"
                 >GovTech: a11y Playground Branding &amp; UX Testing</a
               >
@@ -2534,6 +2534,16 @@
             document.open();
             document.write(html);
             document.close();
+
+            // Keep the unlocked heading current for existing encrypted content.
+            var confidentialTitle = document.querySelector(".hero-changi-title");
+            if (confidentialTitle) {
+              confidentialTitle.replaceChildren(
+                document.createTextNode("Changi Airport: Baggage"),
+                document.createElement("br"),
+                document.createTextNode(" Delivery Portal 2.0"),
+              );
+            }
 
             // This document is written after the original DOMContentLoaded
             // event, so the confidential page's transition/reveal handlers
