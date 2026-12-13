@@ -193,7 +193,7 @@
         margin: 8px;
         border-radius: 50px !important;
         font-size: 0.9rem;
-        font-weight: 500;
+        font-weight: 550;
         color: #ffffff !important;
         text-decoration: none !important;
         display: inline-block;
@@ -206,31 +206,19 @@
       }
 
       .btn-outline-work:nth-child(1) {
-        background-color: #07846b;
+        background-color: #af4586;
       }
 
       .btn-outline-work:nth-child(2) {
-        background-color: #715ad8;
+        background-color: #07846b;
       }
 
       .btn-outline-work:nth-child(3) {
-        background-color: #d63d3f;
+        background-color: #715ad8;
       }
 
       .btn-outline-work:nth-child(4) {
-        background-color: #dd8203;
-      }
-
-      .btn-outline-work:nth-child(5) {
-        background-color: #ea474a;
-      }
-
-      .btn-outline-work:nth-child(6) {
-        background-color: #2b6b90;
-      }
-
-      .btn-outline-work:nth-child(7) {
-        background-color: #a04d31;
+        background-color: #d63d3f;
       }
 
       .btn-outline-work:hover {
@@ -241,6 +229,16 @@
 
       .gap-3 {
         gap: 1rem;
+      }
+
+      .other-works-list {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 0 1rem;
+      }
+
+      .other-works-list .btn-outline-work {
+        flex: 0 1 auto;
       }
 
       .accordion-body {
@@ -275,7 +273,7 @@
         color: #ffffff;
         font-family: "IBM Plex Sans", sans-serif;
         text-align: center;
-        padding: 1.5rem 2rem 3rem 2rem;
+        padding: 2rem 2rem;
       }
 
       .hero-purple-title {
@@ -316,19 +314,16 @@
         width: 100%;
         overflow: hidden;
         background-color: #d63d3f;
-        padding: 5rem 5rem 3rem 5rem;
-        transition: padding 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+        padding: 3rem 1.25rem 0;
       }
 
       .hero-image-wrapper img {
         width: 100%;
+        max-width: 950px;
         height: auto;
+        margin: 0 auto;
         display: block;
-        border-radius: 20px;
-        transform-origin: center;
-        transition:
-          border-radius 0.5s cubic-bezier(0.25, 1, 0.5, 1),
-          transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+        border-radius: 12px;
       }
 
       .main-scroll-container {
@@ -336,11 +331,58 @@
         position: relative;
         z-index: 10;
         margin-top: 0;
-        background-color: #ffffff;
+        background-color: #f7f7f7;
         display: block;
         border-bottom-left-radius: 80px;
         border-bottom-right-radius: 80px;
         overflow: hidden;
+      }
+
+      /* Keep case-study content on the centered 10-column project rail. */
+      @media (min-width: 769px) {
+        #feiYangContent section > .container,
+        #feiYangContent .hero-purple-section > .hero-purple-title,
+        #feiYangContent .hero-purple-section > .row,
+        #feiYangContent > .container-fluid > .row {
+          width: calc(100% - 2.5rem);
+          margin-left: auto !important;
+          margin-right: auto !important;
+        }
+      }
+
+      @media (min-width: 769px) and (max-width: 991.98px) {
+        .hero-image-wrapper img {
+          max-width: 600px;
+        }
+
+        #feiYangContent section > .container,
+        #feiYangContent .hero-purple-section > .hero-purple-title,
+        #feiYangContent .hero-purple-section > .row,
+        #feiYangContent > .container-fluid > .row {
+          max-width: 600px;
+        }
+      }
+
+      @media (min-width: 992px) and (max-width: 1199.98px) {
+        .hero-image-wrapper img {
+          max-width: 800px;
+        }
+
+        #feiYangContent section > .container,
+        #feiYangContent .hero-purple-section > .hero-purple-title,
+        #feiYangContent .hero-purple-section > .row,
+        #feiYangContent > .container-fluid > .row {
+          max-width: 800px;
+        }
+      }
+
+      @media (min-width: 1200px) {
+        #feiYangContent section > .container,
+        #feiYangContent .hero-purple-section > .hero-purple-title,
+        #feiYangContent .hero-purple-section > .row,
+        #feiYangContent > .container-fluid > .row {
+          max-width: 950px;
+        }
       }
 
       /* Enforced Global Mobile Settings */
@@ -359,7 +401,7 @@
         }
 
         .hero-purple-section {
-          padding: 2rem 1.25rem 2.5rem 1.25rem !important;
+          padding: 1.5rem 1.25rem !important;
         }
 
         .hero-purple-title {
@@ -410,7 +452,7 @@
 
       .case-study-title {
         font-size: 2.5rem;
-        font-weight: 600;
+        font-weight: 550;
         color: #1a1a1a;
         letter-spacing: -0.04rem;
         margin-bottom: 1.5rem;
@@ -422,7 +464,7 @@
         border-left: 5px solid #d63d3f;
         border-radius: 8px;
         padding: 1.5rem 2rem;
-        background-color: #fff3f3;
+        background-color: #ffffff;
         margin-bottom: 2rem;
       }
 
@@ -446,10 +488,10 @@
       }
 
       .challenge-text {
-        font-size: 1.1rem;
-        font-weight: 550;
-        line-height: 1.45;
-        color: #2b2b2b;
+        font-size: 0.95rem;
+        font-weight: 400;
+        line-height: 1.3;
+        color: #4a4a4a;
         font-family: "IBM Plex Sans", sans-serif;
       }
 
@@ -464,13 +506,13 @@
 
       .cs-card-light {
         border: 1px solid #eaeaea;
-        background-color: #fff3f3;
+        background-color: #faeeee;
         color: #d63d3f;
       }
 
       .cs-card-number {
         font-family: "caveat", cursive;
-        font-size: 2rem;
+        font-size: 1.7rem;
         font-weight: 550;
         line-height: 1;
         margin-bottom: 1rem;
@@ -532,6 +574,79 @@
       }
     </style>
     <link rel="stylesheet" href="site-shell.css" />
+    <style>
+      .learning-box {
+        padding: 1.5rem 2rem;
+        border: 1px solid #eaeaea;
+        border-left: 5px solid #d63d3f;
+        border-radius: 8px;
+        background: #ffffff;
+      }
+
+      .learning-box__eyebrow {
+        margin-bottom: 0.5rem;
+        color: #d63d3f;
+        font-family: "IBM Plex Sans", sans-serif;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.05rem;
+        text-transform: uppercase;
+      }
+
+      .learning-box__title {
+        max-width: 800px;
+        margin: 0 0 1.5rem;
+        color: #1a1a1a;
+        font-family: "IBM Plex Sans", sans-serif;
+        font-size: 1.25rem;
+        font-weight: 550;
+        line-height: 1.3;
+      }
+
+      .learning-box__list {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin: 0;
+        padding: 0;
+        border-top: 1px solid #e6e6e6;
+        list-style: none;
+      }
+
+      .learning-box__item { padding: 1.5rem 1.5rem 0 0; }
+
+      .learning-box__item + .learning-box__item {
+        padding-left: 1.5rem;
+        border-left: 1px solid #e6e6e6;
+      }
+
+      .learning-box__number {
+        display: block;
+        margin-bottom: 0.65rem;
+        color: #d63d3f;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.78rem;
+        font-weight: 600;
+      }
+
+      .learning-box__lesson {
+        margin: 0;
+        color: #4a4a4a;
+        font-family: "IBM Plex Sans", sans-serif;
+        font-size: 0.95rem;
+        font-weight: 400;
+        line-height: 1.3;
+      }
+
+      @media (max-width: 575.98px) {
+        .learning-box__list { grid-template-columns: 1fr; }
+        .learning-box__item { padding: 1.25rem 0; }
+        .learning-box__item + .learning-box__item {
+          padding-left: 0;
+          border-top: 1px solid #e6e6e6;
+          border-left: 0;
+        }
+      }
+    </style>
   </head>
 
   <body>
@@ -571,7 +686,7 @@
     </nav>
 
     <!-- Main Scroll Container Structure -->
-    <div class="main-scroll-container">
+    <div class="main-scroll-container" id="feiYangContent">
       <!-- Hero Section Layout matching govtech.html padding exactly -->
       <div class="hero-image-wrapper" id="heroImageWrapper">
         <img
@@ -594,7 +709,7 @@
         </div>
       </div>
 
-      <section class="container-fluid py-5" style="background-color: #ffffff">
+      <section class="container-fluid py-5" style="background-color: #f7f7f7">
         <div class="container pt-4 pb-4">
           <div class="row">
             <div class="col-12 text-left">
@@ -631,8 +746,8 @@
                       color: #d63d3f;
                     "
                   >
-                    "Co-designing with seniors in the community to turn daily
-                    friction into shared street culture."
+                    “Co-designing with seniors in the community to turn daily
+                    friction into shared street culture.”
                   </h3>
 
                   <h3 class="main-content4">
@@ -647,8 +762,8 @@
                 <div class="col-md-6 col-12 mt-4 mt-md-0 text-left">
                   <div
                     style="
-                      border: 2px solid #d63d3f;
-                      background-color: #fff3f3;
+                      border: 1px solid #eaeaea;
+                      background-color: #f0f0f0;
                       padding: 28px;
                       border-radius: 12px;
                       height: fit-content;
@@ -677,7 +792,7 @@
                     >
                       <i>
                         <li class="mb-2">
-                          • Acted as main art director establishing branding
+                          • Led art direction, establishing branding
                           assets & visual direction.
                         </li>
                         <li class="mb-2">
@@ -750,8 +865,8 @@
         </div>
       </section>
 
-      <div class="container-fluid px-0">
-        <section class="container-fluid px-0" style="background-color: #fff3f3">
+      <div class="container-fluid px-0" style="background-color: #f7f7f7">
+        <section class="container-fluid px-0" style="background-color: #f0f0f0">
           <div class="container py-3 pt-4 pb-4 pt-5">
             <div class="row justify-content-center">
               <div class="col-md-12 col-12 text-left">
@@ -811,11 +926,11 @@
           </div>
         </section>
 
-        <section class="container-fluid px-0" style="background-color: #fff3f3">
+        <section class="container-fluid px-0" style="background-color: #f7f7f7">
           <div class="container pt-4 pb-4">
-            <div class="row justify-content-center pt-1">
+            <!-- <div class="row justify-content-center pt-1">
               <div class="col-md-12 col-12 p-1 borderbottom"></div>
-            </div>
+            </div> -->
 
             <div class="row justify-content-center pt-5 pb-0">
               <div class="col-md-12 col-12 text-left">
@@ -909,33 +1024,41 @@
                   class="challenge-box-light"
                   style="margin-top: 2.5rem; margin-bottom: 2.5rem"
                 >
-                  <!-- <div class="challenge-label">GRACEFUL AGING 👵</div> -->
+                  <div class="challenge-label">INSIGHT 💡</div>
                   <div class="challenge-text">
-                    Insight: "Seniors maintain their dignity by staying active
-                    and finding community, which in turn allows them to step
-                    back and give their adult children space to grow."
+                    "Seniors maintain their dignity by staying active and
+                    finding community, which in turn allows them to step back
+                    and give their adult children space to grow."
                   </div>
                 </div>
 
-                <!-- Custom Feature Cards Section matching GovTech styling -->
+                <!-- Feature cards use the GovTech component treatment, without body copy. -->
                 <div class="row my-4">
                   <!-- Card 1 -->
                   <div class="col-md-4 col-12 mb-4 mb-md-0">
                     <div
                       class="card h-100 border-0 rounded-4 overflow-hidden"
-                      style="background-color: #ffffff; border-radius: 12px"
+                      style="background-color: #ffebeb; border-radius: 12px !important"
                     >
-                      <img
-                        src="images/Enhancing Feel Young/4_EFYa.png"
-                        class="card-img-top"
-                        alt="National Debut"
+                      <div
                         style="
                           height: 220px;
-                          object-fit: cover;
-                          border-top-left-radius: 12px;
-                          border-top-right-radius: 12px;
+                          overflow: hidden;
+                          border-radius: 12px 12px 0 0;
                         "
-                      />
+                      >
+                        <img
+                          src="images/Enhancing Feel Young/4_EFYa.png"
+                          class="card-img-top"
+                          alt="National Debut"
+                          style="
+                            width: 100%;
+                            height: 100%;
+                            object-fit: cover;
+                            transform: scale(1.08);
+                          "
+                        />
+                      </div>
                       <div class="card-body p-4 text-center">
                         <h5
                           class="card-title mb-3"
@@ -955,19 +1078,27 @@
                   <div class="col-md-4 col-12 mb-4 mb-md-0">
                     <div
                       class="card h-100 border-0 rounded-4 overflow-hidden"
-                      style="background-color: #ffffff; border-radius: 12px"
+                      style="background-color: #ffebeb; border-radius: 12px !important"
                     >
-                      <img
-                        src="images/Enhancing Feel Young/4_EFYb.png"
-                        class="card-img-top"
-                        alt="Streamlined Workflows"
+                      <div
                         style="
                           height: 220px;
-                          object-fit: cover;
-                          border-top-left-radius: 12px;
-                          border-top-right-radius: 12px;
+                          overflow: hidden;
+                          border-radius: 12px 12px 0 0;
                         "
-                      />
+                      >
+                        <img
+                          src="images/Enhancing Feel Young/4_EFYb.png"
+                          class="card-img-top"
+                          alt="Streamlined Workflows"
+                          style="
+                            width: 100%;
+                            height: 100%;
+                            object-fit: cover;
+                            transform: scale(1.08);
+                          "
+                        />
+                      </div>
                       <div class="card-body p-4 text-center">
                         <h5
                           class="card-title font-weight-550 mb-3"
@@ -987,19 +1118,27 @@
                   <div class="col-md-4 col-12 mb-4 mb-md-0">
                     <div
                       class="card h-100 border-0 rounded-4 overflow-hidden"
-                      style="background-color: #ffffff; border-radius: 12px"
+                      style="background-color: #ffebeb; border-radius: 12px !important"
                     >
-                      <img
-                        src="images/Enhancing Feel Young/4_EFYc.png"
-                        class="card-img-top"
-                        alt="Sharing with UX Designers"
+                      <div
                         style="
                           height: 220px;
-                          object-fit: cover;
-                          border-top-left-radius: 12px;
-                          border-top-right-radius: 12px;
+                          overflow: hidden;
+                          border-radius: 12px 12px 0 0;
                         "
-                      />
+                      >
+                        <img
+                          src="images/Enhancing Feel Young/4_EFYc.png"
+                          class="card-img-top"
+                          alt="Sharing with UX Designers"
+                          style="
+                            width: 100%;
+                            height: 100%;
+                            object-fit: cover;
+                            transform: scale(1.08);
+                          "
+                        />
+                      </div>
                       <div class="card-body p-4 text-center">
                         <h5
                           class="card-title font-weight-550 mb-3"
@@ -1022,7 +1161,7 @@
 
         <section
           class="container-fluid px-0 pb-5 pt-5"
-          style="background-color: #ffffff"
+          style="background-color: #f7f7f7"
         >
           <div class="container pt-4 pb-4">
             <div class="row justify-content-center">
@@ -1100,7 +1239,7 @@
                     ><i>
                       “ We perform here (Chinatown) every week to spread joy to
                       other seniors, so they can join us in having fun.
-                      <br />Sometimes we perform in Old Folks homes or Temples
+                      <br />Sometimes we perform in old folks homes or temples
                       too to bring them happiness. ” <br /><br />- Wendy Lai,
                       Co-Leader of Band</i
                     >
@@ -1113,9 +1252,9 @@
               class="challenge-box-dark"
               style="margin-top: 1.5rem; margin-bottom: 2.5rem"
             >
-              <!-- <div class="challenge-label">GRACEFUL AGING 👵</div> -->
+              <div class="challenge-label">INSIGHT 💡</div>
               <div class="challenge-text">
-                Insight: Their performances prioritise joy and connection over
+                Their performances prioritise joy and connection over
                 perfection, turning passersby into participants and bringing
                 community to local old folks homes.
               </div>
@@ -1284,11 +1423,11 @@
               </div>
             </div>
 
-            <div class="row mx-0 my-4">
+            <div class="row mx-0 mt-2 mb-4">
               <div class="col-md-12 col-12 px-0 text-center mb-3">
                   <img
                     class="images img-fluid w-100"
-                    src="images/Enhancing Feel Young/10_EFY.svg"
+                    src="images/Enhancing Feel Young/10_EFY.png"
                     alt="Individual Flowers Layout"
                     style="border-radius: 12px"
                   />
@@ -1331,7 +1470,7 @@
               </div>
             </div>
             <div class="row justify-content-center my-4">
-              <div class="col-md-12 col-12 px-0 text-center mb-3">
+              <div class="col-md-12 col-12 px-0 text-center mb-2">
                 <img
                   class="images img-fluid w-100"
                   src="images/Enhancing Feel Young/12_EFY.svg"
@@ -1343,19 +1482,31 @@
           </div>
         </section>
 
+         <div class="row justify-content-center pt-0">
+              <div class="col-md-12 col-12 p-1 borderbottom"></div>
+            </div>
+
+        
+
         <section
           class="container-fluid px-0 pb-5"
-          style="background-color: #ffffff"
+          style="background-color: #f7f7f7"
         >
+        
           <div class="container pt-0 pb-4">
+            
             <div class="row justify-content-center pt-0 pb-0">
               <div class="col-md-12 col-12 text-left">
+                <div class="case-study-label pt-5" id="case-study-03">
+                  [ SOLUTION ]
+                </div>
                 <h3
                   class="main-content6 text-left"
                   style="
                     color: #d63d3f;
                     font-weight: 550;
                     font-size: 2rem;
+                    padding-top: 1.5rem;
                     padding-bottom: 0.5rem;
                     margin-bottom: 0;
                   "
@@ -1412,7 +1563,7 @@
                     margin-bottom: 0;
                   "
                 >
-                  Our designs in the environment
+                  Our designs in the environment, on stage with the band
                 </h3>
               </div>
             </div>
@@ -1461,6 +1612,37 @@
               </div>
             </div>
 
+            <div class="row justify-content-center pt-3 pb-4">
+              <div class="col-md-12 col-12 p-1 borderbottom"></div>
+            </div>
+
+            <aside class="learning-box reveal" aria-labelledby="learning-title">
+              <div class="learning-box__eyebrow">What I learned 🔖</div>
+              <h2 class="learning-box__title" id="learning-title">
+                Meaningful community design grows from trust, co-creation and respect for lived identity.
+              </h2>
+              <ol class="learning-box__list">
+                <li class="learning-box__item">
+                  <span class="learning-box__number">01 // Build trust before designing</span>
+                  <p class="learning-box__lesson">
+                    Spending time with the band revealed the values, routines and emotional context that could not be understood from a single interview.
+                  </p>
+                </li>
+                <li class="learning-box__item">
+                  <span class="learning-box__number">02 // Co-create, do not impose</span>
+                  <p class="learning-box__lesson">
+                    Inviting members to shape their own identity produced an outcome that felt authentic to each individual and to the group as a whole.
+                  </p>
+                </li>
+                <li class="learning-box__item">
+                  <span class="learning-box__number">03 // Design for the real context</span>
+                  <p class="learning-box__lesson">
+                    Low-cost, familiar items and a subtle visual language made the brand practical to use while fitting naturally into their streetscape.
+                  </p>
+                </li>
+              </ol>
+            </aside>
+
             <div id="fab-button" class="fab-container">
               <div class="fab">
                 <svg
@@ -1481,24 +1663,22 @@
 
         <div
           class="row justify-content-center pb-5 pt-5"
-          style="background-color: #ffffff"
+          style="background-color: #f7f7f7"
         >
-          <div class="col-md-8 col-12 text-center pt-5 pb-5">
+          <div class="col-12 text-center pt-5 pb-5">
             <h3 class="mb-4" style="color: #555; font-size: 18px">
               View other works 👀
             </h3>
-            <div class="d-flex flex-wrap justify-content-center gap-3">
-              <a href="MandaiX.html" class="btn btn-outline-work">Mandai X</a>
+            <div class="d-flex gap-3 other-works-list">
+              <a href="Changi Airport.html" class="btn btn-outline-work">Changi Airport: Baggage Delivery Portal v2.0</a>
+              <a href="MandaiX.html" class="btn btn-outline-work">Mandai X: Validating Ranger Buddies App Features</a>
               <a href="GovTech.html" class="btn btn-outline-work"
-                >GovTech a11y Playground</a
+                >GovTech: a11y Playground Branding &amp; UX Testing</a
               >
               <a
                 href="Enhancing Fei Yang Band.html"
                 class="btn btn-outline-work"
-                >Enhancing Fei Yang Band</a
-              >
-              <a href="TheBeeCrisis.html" class="btn btn-outline-work"
-                >The Bee Crisis</a
+                >Enhancing Feel Young (飞扬) Band</a
               >
             </div>
           </div>
@@ -1676,34 +1856,6 @@
           });
         });
 
-        const heroWrapper = document.getElementById("heroImageWrapper");
-        const heroImg = document.getElementById("heroHeaderImg");
-
-        const updateHeroOnScroll = () => {
-          if (window.innerWidth <= 768) {
-            heroWrapper.style.removeProperty("padding");
-            heroImg.style.removeProperty("border-radius");
-            heroImg.style.removeProperty("transform");
-            return;
-          }
-
-          const progress = Math.max(0, Math.min(window.scrollY / 150, 1));
-          const currentSidePadding = 5 * (1 - progress);
-          const currentBottomPadding = 3 * (1 - progress);
-          const currentRadius = 20 * (1 - progress);
-
-          heroWrapper.style.padding = `${currentSidePadding}rem ${currentSidePadding}rem ${currentBottomPadding}rem ${currentSidePadding}rem`;
-          heroImg.style.setProperty(
-            "border-radius",
-            progress >= 1 ? "0px" : `${currentRadius}px`,
-            "important",
-          );
-          heroImg.style.transform = `scale(${1 + 0.025 * progress})`;
-        };
-
-        window.addEventListener("scroll", updateHeroOnScroll);
-        window.addEventListener("resize", updateHeroOnScroll);
-        updateHeroOnScroll();
       });
     </script>
     <script>

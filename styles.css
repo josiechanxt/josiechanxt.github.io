@@ -494,10 +494,20 @@ nav {
   padding-bottom: 1rem;
   /* text-decoration: underline; */
   font-family: "IBM Plex Sans", sans-serif;
-  font-size: 16pt;
+  font-size: 14pt;
   font-weight: 550;
   color: rgb(40, 40, 40);
   letter-spacing: -0.02rem;
+}
+
+/* Keep the larger case-study titles consistent despite legacy inline sizing. */
+h3.main-content6[style*="font-size: 2rem"] {
+  font-size: 1.75rem !important;
+}
+
+/* Match every case-study "How might we" intro to the large subhead scale. */
+.how-might-we-intro {
+  font-size: 1.75rem !important;
 }
 
 .maincontent7 {

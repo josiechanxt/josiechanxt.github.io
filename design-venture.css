@@ -1,0 +1,32 @@
+/* Shared presentation for the Design Venture project pages. */
+body.design-venture-page .main-scroll-container,
+body.design-venture-page .main-scroll-container .container-fluid {
+  background-color: #f7f7f7;
+}
+
+/* Match the centered 10-column content rail used by the main project pages. */
+@media (min-width: 769px) {
+  body.design-venture-page .main-scroll-container .container {
+    width: calc(100% - 2.5rem);
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 991.98px) {
+  body.design-venture-page .main-scroll-container .container {
+    max-width: 600px;
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  body.design-venture-page .main-scroll-container .container {
+    max-width: 800px;
+  }
+}
+
+@media (min-width: 1200px) {
+  body.design-venture-page .main-scroll-container .container {
+    max-width: 950px;
+  }
+}

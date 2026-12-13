@@ -68,6 +68,7 @@
       .main-content-scroll-wrapper {
         flex: 1 0 auto;
         position: relative;
+        isolation: isolate;
         z-index: 10;
         background-color: #f7f7f7;
         background-image: url("images/Dots.svg");
@@ -77,6 +78,27 @@
         border-bottom-left-radius: 80px;
         border-bottom-right-radius: 80px;
         overflow: hidden;
+      }
+
+      /* Canvas replacement for Dots.svg; JS keeps the grid fixed while the
+         nearby dots bend and tint blue around the pointer. */
+      .main-content-scroll-wrapper.dots-warp-ready {
+        background-image: none;
+      }
+
+      .dots-warp-canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      .main-content-scroll-wrapper > *:not(.dots-warp-canvas) {
+        position: relative;
+        z-index: 1;
       }
 
       /* Navigation */
@@ -138,7 +160,7 @@
         background-color: transparent;
       }
 
-      /* Animated Subtle Blue Glow Setup */
+      /* About artwork */
       .about-image-wrapper {
         position: relative;
         display: inline-block;
@@ -162,34 +184,6 @@
 
         .hero-copy {
           margin-top: 40px;
-        }
-      }
-
-      .about-image-wrapper::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        border-radius: 24px;
-        background: rgba(0, 123, 255, 0.5);
-        filter: blur(25px);
-        z-index: 1;
-        animation: blueGlowPulse 3s ease-in-out infinite alternate;
-      }
-
-      @keyframes blueGlowPulse {
-        0% {
-          opacity: 0.6;
-          transform: scale(0.75);
-          filter: blur(15px);
-        }
-
-        100% {
-          opacity: 0.7;
-          transform: scale(0.8);
-          filter: blur(20px);
         }
       }
 
@@ -430,7 +424,9 @@
       /* Hover effect for Happy Users image */
       .hover-float {
         transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-        cursor: url("images/Pencil.svg") 1 1, auto;
+        cursor:
+          url("images/Pencil.svg") 1 1,
+          auto;
       }
 
       .hover-float:hover {
@@ -636,7 +632,7 @@
       }
 
       .credential-header {
-        font-size: 2.2rem;
+        font-size: 1.8rem;
         font-weight: 450;
         color: #303030;
         margin-bottom: 32px;
@@ -829,6 +825,16 @@
         }
       }
 
+      @media (prefers-reduced-motion: reduce) {
+        .main-content-scroll-wrapper.dots-warp-ready {
+          background-image: url("images/Dots.svg");
+        }
+
+        .dots-warp-canvas {
+          display: none;
+        }
+      }
+
       @media (max-width: 576px) {
         .hero-title {
           font-size: 2.5rem;
@@ -967,22 +973,13 @@
                 to streamline my workflows. ☺  -->
 
                 A
-                <b style="font-weight: 600">Product Designer</b> dedicated to
-                enhancing daily life, by
-                uncovering the "whys" behind human behaviour and complex
-                  systems, with a focus on creating
-              research-grounded solutions rooted in user empathy
-              
-                and systems thinking. Starting
-                in advertising, I built my foundation in
-                 art direction and storytelling,
-                before expanding into
-                UI/UX and service design to
-               bridge digital interfaces and real-world touchpoints. With this multidisciplinary background, I
-                build meaningful products for diverse users
-                while
-                thoughtfully integrating AI to
-                streamline my workflows. ☺
+                <b style="font-weight: 600">Product Designer</b> exploring the
+                “why” behind how people think, behave, and interact. I turn
+                research into thoughtful digital and service experiences,
+                connecting user needs with the wider systems that shape everyday
+                life. My background in advertising brings art direction and
+                storytelling to my practice, helping me create cohesive
+                experiences across screens and real-world touchpoints. ☺
               </h3>
               <h3
                 style="
@@ -1289,8 +1286,8 @@
                 <div class="skill-category">
                   <span class="accordion-title">Tech</span>
                   <span class="accordion-company"
-                    >HTML, CSS, AI Prompt Engineering, ChatGPT, Codex, MCP,
-                    Google Stitch, Figma Make</span
+                    >HTML, CSS, AI Prompt Engineering, ChatGPT, Codex, Lovable,
+                    MCP, Google Stitch, Figma Make, JIRA/Confluence</span
                   >
                 </div>
               </div>
@@ -1368,6 +1365,168 @@
         var fader = document.getElementById("faderhome");
         if (fader) {
           setTimeout(() => fader.classList.add("fade-out"), 200);
+        }
+
+        // Rebuild Dots.svg as a responsive canvas so the grid can warp.
+        const dotsArea = document.querySelector(".main-content-scroll-wrapper");
+        const canWarpDots =
+          window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+          !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        if (dotsArea && canWarpDots) {
+          const dotsCanvas = document.createElement("canvas");
+          const dotsContext = dotsCanvas.getContext("2d");
+          const dotsPointer = {
+            clientX: -1000,
+            clientY: -1000,
+            active: false,
+          };
+          let dotsAnimationFrame = null;
+          let dotsNeedsResize = true;
+
+          dotsCanvas.className = "dots-warp-canvas";
+          dotsCanvas.setAttribute("aria-hidden", "true");
+          dotsArea.insertBefore(dotsCanvas, dotsArea.firstChild);
+          dotsArea.classList.add("dots-warp-ready");
+
+          function positionDotsCanvas() {
+            const areaRect = dotsArea.getBoundingClientRect();
+            const pinnedOffset = Math.max(
+              0,
+              Math.min(
+                -areaRect.top,
+                dotsArea.offsetHeight - window.innerHeight,
+              ),
+            );
+            dotsCanvas.style.transform =
+              "translate3d(0," + pinnedOffset + "px,0)";
+          }
+
+          function resizeDotsCanvas() {
+            const canvasRect = dotsCanvas.getBoundingClientRect();
+            const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+
+            dotsCanvas.width = Math.round(canvasRect.width * pixelRatio);
+            dotsCanvas.height = Math.round(canvasRect.height * pixelRatio);
+            dotsContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+            dotsNeedsResize = false;
+          }
+
+          function drawDots() {
+            if (dotsNeedsResize) resizeDotsCanvas();
+
+            const canvasRect = dotsCanvas.getBoundingClientRect();
+            const width = canvasRect.width;
+            const height = canvasRect.height;
+            const svgScale =
+              window.innerWidth <= 991
+                ? 1000 / 1882.46
+                : (width * 0.7) / 1882.46;
+            const spacing = 41.84 * svgScale;
+            const dotRadius = Math.max(1.3, 2.45 * svgScale);
+            const warpRadius = 110;
+            const maxShift = 8;
+            const pointerX = dotsPointer.clientX - canvasRect.left;
+            const pointerY = dotsPointer.clientY - canvasRect.top;
+
+            dotsContext.clearRect(0, 0, width, height);
+
+            const firstViewportX = 19.71 * svgScale;
+            const firstViewportY = 18.42 * svgScale;
+            const startX =
+              firstViewportX +
+              Math.floor((canvasRect.left - firstViewportX) / spacing) *
+                spacing;
+            const startY =
+              firstViewportY +
+              Math.floor((canvasRect.top - firstViewportY) / spacing) * spacing;
+
+            for (
+              let viewportY = startY;
+              viewportY < canvasRect.bottom + spacing;
+              viewportY += spacing
+            ) {
+              for (
+                let viewportX = startX;
+                viewportX < canvasRect.right + spacing;
+                viewportX += spacing
+              ) {
+                let x = viewportX - canvasRect.left;
+                let y = viewportY - canvasRect.top;
+                let blueInfluence = 0;
+
+                if (dotsPointer.active) {
+                  const dx = x - pointerX;
+                  const dy = y - pointerY;
+                  const distance = Math.sqrt(dx * dx + dy * dy);
+
+                  if (distance > 0 && distance < warpRadius) {
+                    const influence = 1 - distance / warpRadius;
+                    const easedInfluence = influence * influence;
+                    const shift = maxShift * easedInfluence;
+                    x += (dx / distance) * shift;
+                    y += (dy / distance) * shift;
+                    blueInfluence = easedInfluence;
+                  }
+                }
+
+                dotsContext.beginPath();
+                dotsContext.arc(x, y, dotRadius, 0, Math.PI * 2);
+                dotsContext.fillStyle = "#e8e8e8";
+                dotsContext.fill();
+
+                if (blueInfluence > 0) {
+                  dotsContext.fillStyle =
+                    "rgba(0, 123, 255, " + 0.3 * blueInfluence + ")";
+                  dotsContext.fill();
+                }
+              }
+            }
+
+            dotsAnimationFrame = null;
+          }
+
+          function requestDotsDraw() {
+            if (!dotsAnimationFrame) {
+              dotsAnimationFrame = window.requestAnimationFrame(drawDots);
+            }
+          }
+
+          dotsArea.addEventListener("pointerenter", function (event) {
+            dotsPointer.active = true;
+            dotsPointer.clientX = event.clientX;
+            dotsPointer.clientY = event.clientY;
+            requestDotsDraw();
+          });
+
+          dotsArea.addEventListener("pointermove", function (event) {
+            dotsPointer.clientX = event.clientX;
+            dotsPointer.clientY = event.clientY;
+            requestDotsDraw();
+          });
+
+          dotsArea.addEventListener("pointerleave", function () {
+            dotsPointer.active = false;
+            requestDotsDraw();
+          });
+
+          window.addEventListener(
+            "scroll",
+            function () {
+              positionDotsCanvas();
+              requestDotsDraw();
+            },
+            { passive: true },
+          );
+
+          window.addEventListener("resize", function () {
+            dotsNeedsResize = true;
+            positionDotsCanvas();
+            requestDotsDraw();
+          });
+
+          positionDotsCanvas();
+          requestDotsDraw();
         }
 
         const observer = new IntersectionObserver(

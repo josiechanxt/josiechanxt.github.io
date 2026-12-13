@@ -178,7 +178,7 @@
         margin: 8px;
         border-radius: 50px !important;
         font-size: 0.9rem;
-        font-weight: 500;
+        font-weight: 550;
         color: #ffffff !important;
         text-decoration: none !important;
         display: inline-block;
@@ -191,31 +191,19 @@
       }
 
       .btn-outline-work:nth-child(1) {
-        background-color: #07846b;
+        background-color: #af4586;
       }
 
       .btn-outline-work:nth-child(2) {
-        background-color: #715ad8;
+        background-color: #07846b;
       }
 
       .btn-outline-work:nth-child(3) {
-        background-color: #d63d3f;
+        background-color: #715ad8;
       }
 
       .btn-outline-work:nth-child(4) {
-        background-color: #dd8203;
-      }
-
-      .btn-outline-work:nth-child(5) {
-        background-color: #ea474a;
-      }
-
-      .btn-outline-work:nth-child(6) {
-        background-color: #2b6b90;
-      }
-
-      .btn-outline-work:nth-child(7) {
-        background-color: #a04d31;
+        background-color: #d63d3f;
       }
 
       .btn-outline-work:hover {
@@ -226,6 +214,16 @@
 
       .gap-3 {
         gap: 1rem;
+      }
+
+      .other-works-list {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 0 1rem;
+      }
+
+      .other-works-list .btn-outline-work {
+        flex: 0 1 auto;
       }
 
       .accordion-body {
@@ -240,7 +238,6 @@
 
       .images-light {
         width: 100%;
-        border: 1px solid #eaeaea;
         border-radius: 12px;
       }
 
@@ -248,7 +245,7 @@
         margin: 0 0 0.5rem;
         color: #715ad8;
         font-size: 1rem;
-        font-weight: 600;
+        font-weight: 550;
         line-height: 1.3;
         text-align: left;
       }
@@ -317,7 +314,7 @@
       .slider-wrapper {
         position: relative;
         width: 100%;
-        padding-bottom: 56.25%;
+        aspect-ratio: 16 / 9;
         background: #f5f5f5;
         overflow: hidden;
         border-radius: 12px 12px 0 0;
@@ -335,10 +332,8 @@
       }
 
       .slider-image {
-        max-width: 100%;
-        max-height: 100%;
-        width: auto;
-        height: auto;
+        width: 100%;
+        height: 100%;
         object-fit: contain;
       }
 
@@ -346,7 +341,7 @@
         position: relative;
         display: grid;
         grid-template-columns: 1fr;
-        background: #f8f6ff;
+        background: #f4effb;
         border-radius: 0 0 12px 12px;
         border-top: 1px solid #eaeaea;
       }
@@ -370,7 +365,7 @@
 
       .slider-title {
         font-size: 22px;
-        font-weight: 600;
+        font-weight: 550;
         margin: 0 0 8px 0;
         color: #1a1a1a;
         font-family: "IBM Plex Sans", sans-serif;
@@ -516,7 +511,7 @@
         color: #ffffff;
         font-family: "IBM Plex Sans", sans-serif;
         text-align: center;
-        padding: 1.5rem 2rem 3rem 2rem;
+        padding: 2rem 2rem;
       }
 
       .hero-purple-title {
@@ -557,17 +552,16 @@
         width: 100%;
         overflow: hidden;
         background-color: #715ad8;
-        padding: 5rem 5rem 3rem 5rem;
-        transition: padding 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+        padding: 3rem 1.25rem 0;
       }
 
       .hero-image-wrapper img {
         width: 100%;
+        max-width: 950px;
         height: auto;
+        margin: 0 auto;
         display: block;
-        border-radius: 20px;
-        transform-origin: center;
-        transition: border-radius 0.5s cubic-bezier(0.25, 1, 0.5, 1), transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+        border-radius: 12px;
       }
 
       .main-scroll-container {
@@ -575,11 +569,58 @@
         position: relative;
         z-index: 10;
         margin-top: 0;
-        background-color: #ffffff;
+        background-color: #f7f7f7;
         display: block;
         border-bottom-left-radius: 80px;
         border-bottom-right-radius: 80px;
         overflow: hidden;
+      }
+
+      /* Match the centered content rail used on the MandaiX project page. */
+      @media (min-width: 769px) {
+        #govtechContent section > .container,
+        #govtechContent .hero-purple-section > .hero-purple-title,
+        #govtechContent .hero-purple-section > .row,
+        #govtechContent > .container-fluid > .row {
+          width: calc(100% - 2.5rem);
+          margin-left: auto !important;
+          margin-right: auto !important;
+        }
+      }
+
+      @media (min-width: 769px) and (max-width: 991.98px) {
+        .hero-image-wrapper img {
+          max-width: 600px;
+        }
+
+        #govtechContent section > .container,
+        #govtechContent .hero-purple-section > .hero-purple-title,
+        #govtechContent .hero-purple-section > .row,
+        #govtechContent > .container-fluid > .row {
+          max-width: 600px;
+        }
+      }
+
+      @media (min-width: 992px) and (max-width: 1199.98px) {
+        .hero-image-wrapper img {
+          max-width: 800px;
+        }
+
+        #govtechContent section > .container,
+        #govtechContent .hero-purple-section > .hero-purple-title,
+        #govtechContent .hero-purple-section > .row,
+        #govtechContent > .container-fluid > .row {
+          max-width: 800px;
+        }
+      }
+
+      @media (min-width: 1200px) {
+        #govtechContent section > .container,
+        #govtechContent .hero-purple-section > .hero-purple-title,
+        #govtechContent .hero-purple-section > .row,
+        #govtechContent > .container-fluid > .row {
+          max-width: 950px;
+        }
       }
 
       /* Enforced Global Mobile Settings with Correct Side Padding */
@@ -598,7 +639,7 @@
         }
 
         .hero-purple-section {
-          padding: 2rem 1.25rem 2.5rem 1.25rem !important;
+          padding: 1.5rem 1.25rem !important;
         }
 
         .hero-purple-title {
@@ -707,7 +748,7 @@
 
       .case-study-title {
         font-size: 2.5rem;
-        font-weight: 600;
+        font-weight: 550;
         color: #1a1a1a;
         letter-spacing: -0.04rem;
         margin-bottom: 1.5rem;
@@ -729,7 +770,7 @@
         border-left: 5px solid #715ad8;
         border-radius: 8px;
         padding: 1.5rem 2rem;
-        background-color: #f8f6ff;
+        background-color: #ffffff;
         margin-bottom: 2rem;
       }
 
@@ -744,10 +785,10 @@
       }
 
       .challenge-text {
-        font-size: 1.1rem;
-        font-weight: 550;
-        line-height: 1.45;
-        color: #2b2b2b;
+        font-size: 0.95rem;
+        font-weight: 400;
+        line-height: 1.3;
+        color: #4a4a4a;
         font-family: "IBM Plex Sans", sans-serif;
       }
 
@@ -769,13 +810,13 @@
 
       .cs-card-light {
         border: 1px solid #eaeaea;
-        background-color: #f8f6ff;
+        background-color: #f4effb;
         color: #715ad8;
       }
 
       .cs-card-number {
         font-family: "caveat", cursive;
-        font-size: 2rem;
+        font-size: 1.7rem;
         font-weight: 550;
         line-height: 1;
         margin-bottom: 1rem;
@@ -806,6 +847,7 @@
 
       .cs-card-text {
         font-size: 0.95rem;
+        font-weight: 400;
         line-height: 1.3;
         margin-bottom: 0;
       }
@@ -820,7 +862,7 @@
 
       /* Objectives Cards */
       .cs-objective-card {
-        background-color: #f8f6ff;
+        background-color: #f4effb;
         border-radius: 12px;
         padding: 2rem 1.5rem;
         height: 100%;
@@ -842,7 +884,7 @@
 
       /* Pivot Banner Styling */
       .pivot-banner {
-        background-color: #4834a3;
+        background-color: #715ad8;
         border-radius: 12px;
         padding: 1.5rem 2rem;
         color: #ffffff;
@@ -868,7 +910,7 @@
       }
 
       .pivot-text strong {
-        font-weight: 700;
+        font-weight: 550;
       }
 
       .card {
@@ -941,12 +983,12 @@
         font-size: 1rem;
         line-height: 1.35;
         margin: 0;
-        font-weight: 500;
+        font-weight: 550;
       }
 
       .column-text em {
         font-style: italic;
-        font-weight: 600;
+        font-weight: 550;
       }
 
       /* Responsive adjustments for mobile */
@@ -974,10 +1016,6 @@
           font-size: 0.95rem;
         }
 
-        .challenge-text {
-          font-size: 1.05rem;
-        }
-
         .cs-card {
           padding: 1.5rem;
         }
@@ -1001,7 +1039,6 @@
         --selection-color: #715ad8;
         --scrollbar-color: #715ad8;
         --scrollbar-hover: #5a45b8;
-        --case-study-nav-color: #715ad8;
       }
     </style>
     <style>
@@ -1011,132 +1048,81 @@
         padding-top: 1rem !important;
       }
 
-      /* Kept in this page so the rail is not affected by its legacy section
-         nesting or a cached shared stylesheet. */
-      .govtech-case-study-nav {
-        position: fixed !important;
-        top: 50% !important;
-        left: 0 !important;
-        z-index: 1000000 !important;
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 6px !important;
-        padding: 10px 12px 10px 10px !important;
-        border-left: 0 !important;
-        border-radius: 0 !important;
-        background: #fff !important;
-        box-shadow: 5px 7px 20px rgba(113, 90, 216, 0.1) !important;
-        opacity: 0 !important;
-        visibility: hidden !important;
-        pointer-events: none !important;
-        transform: translateY(-50%) translateX(-100%) !important;
+    </style>
+    <link rel="stylesheet" href="site-shell.css" />
+    <style>
+      .learning-box {
+        padding: 1.5rem 2rem;
+        border: 1px solid #eaeaea;
+        border-left: 5px solid #715ad8;
+        border-radius: 8px;
+        background: #ffffff;
       }
 
-      .govtech-case-study-nav.is-visible {
-        opacity: 1 !important;
-        visibility: visible !important;
-        pointer-events: auto !important;
-        transform: translateY(-50%) translateX(0) !important;
+      .learning-box__eyebrow {
+        margin-bottom: 0.5rem;
+        color: #715ad8;
+        font-family: "IBM Plex Sans", sans-serif;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.05rem;
+        text-transform: uppercase;
       }
 
-      /* When collapsed, only the full-height arrow tab remains on-screen. */
-      .govtech-case-study-nav.is-visible.is-collapsed {
-        transform: translateY(-50%) translateX(-100%) !important;
+      .learning-box__title {
+        max-width: 800px;
+        margin: 0 0 1.5rem;
+        color: #1a1a1a;
+        font-family: "IBM Plex Sans", sans-serif;
+        font-size: 1.25rem;
+        font-weight: 550;
+        line-height: 1.3;
       }
 
-      .govtech-case-study-nav .case-study-nav__toggle {
-        position: absolute !important;
-        top: 0 !important;
-        right: -32px !important;
-        bottom: 0 !important;
-        display: grid !important;
-        width: 32px !important;
-        height: auto !important;
-        padding: 0 !important;
-        place-items: center !important;
-        border: 0 !important;
-        border-radius: 0 16px 16px 0 !important;
-        background: #fff !important;
-        box-shadow: 6px 4px 14px rgba(113, 90, 216, 0.1) !important;
-        color: #715ad8 !important;
-        cursor: pointer !important;
-        outline: none !important;
+      .learning-box__list {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin: 0;
+        padding: 0;
+        border-top: 1px solid #e6e6e6;
+        list-style: none;
       }
 
-      .govtech-case-study-nav .case-study-nav__toggle::before {
-        content: "";
-        width: 8px;
-        height: 8px;
-        border-top: 2px solid currentColor;
-        border-right: 2px solid currentColor;
-        transform: rotate(-135deg);
-        transition: transform 0.2s ease;
+      .learning-box__item { padding: 1.5rem 1.5rem 0 0; }
+
+      .learning-box__item + .learning-box__item {
+        padding-left: 1.5rem;
+        border-left: 1px solid #e6e6e6;
       }
 
-      .govtech-case-study-nav.is-collapsed .case-study-nav__toggle::before {
-        transform: rotate(45deg);
+      .learning-box__number {
+        display: block;
+        margin-bottom: 0.65rem;
+        color: #715ad8;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.78rem;
+        font-weight: 600;
       }
 
-      .govtech-case-study-nav .case-study-nav__toggle:focus,
-      .govtech-case-study-nav .case-study-nav__toggle:focus-visible {
-        outline: none !important;
-        box-shadow: 6px 4px 14px rgba(113, 90, 216, 0.1) !important;
+      .learning-box__lesson {
+        margin: 0;
+        color: #4a4a4a;
+        font-family: "IBM Plex Sans", sans-serif;
+        font-size: 0.95rem;
+        font-weight: 400;
+        line-height: 1.3;
       }
 
-      .govtech-case-study-nav .case-study-nav__toggle:hover {
-        background: #f2effd !important;
-      }
-
-      .govtech-case-study-nav .case-study-nav__toggle:active {
-        background: #ddd6f5 !important;
-      }
-
-      .govtech-case-study-nav .case-study-nav__item {
-        color: #715ad8 !important;
-      }
-
-      .govtech-case-study-nav .case-study-nav__item[aria-pressed="true"] {
-        opacity: 1 !important;
-        transform: translateX(3px) !important;
-      }
-
-      .govtech-case-study-nav .case-study-nav__item[aria-pressed="true"] .case-study-nav__marker {
-        background: currentColor !important;
-      }
-
-      @media (max-width: 1024px) {
-        .govtech-case-study-nav {
-          top: auto !important;
-          right: 16px !important;
-          bottom: max(16px, env(safe-area-inset-bottom)) !important;
-          left: 16px !important;
-          flex-direction: row !important;
-          justify-content: center !important;
-          gap: 18px !important;
-          padding: 10px 14px !important;
-          border: 1px solid rgba(113, 90, 216, 0.25) !important;
-          border-radius: 999px !important;
-          transform: translateY(12px) !important;
-        }
-
-        .govtech-case-study-nav.is-visible {
-          transform: translateY(0) !important;
-        }
-
-        .govtech-case-study-nav.is-visible.is-collapsed {
-          transform: translateY(0) !important;
-        }
-
-        .govtech-case-study-nav .case-study-nav__toggle {
-          display: none !important;
-        }
-
-        .govtech-case-study-nav .case-study-nav__item {
-          padding: 0 !important;
+      @media (max-width: 575.98px) {
+        .learning-box__list { grid-template-columns: 1fr; }
+        .learning-box__item { padding: 1.25rem 0; }
+        .learning-box__item + .learning-box__item {
+          padding-left: 0;
+          border-top: 1px solid #e6e6e6;
+          border-left: 0;
         }
       }
     </style>
-    <link rel="stylesheet" href="site-shell.css" />
   </head>
 
   <body>
@@ -1176,15 +1162,8 @@
       </div>
     </nav>
 
-    <nav class="case-study-nav govtech-case-study-nav" aria-label="Case study navigation">
-      <button class="case-study-nav__toggle" type="button" aria-expanded="true" aria-label="Collapse case study navigation"></button>
-      <button class="case-study-nav__item" type="button" data-section-target="case-study-01" aria-pressed="true"><span class="case-study-nav__marker" aria-hidden="true"></span><span>[ 01 Setting Art Direction ]</span></button>
-      <button class="case-study-nav__item" type="button" data-section-target="case-study-02" aria-pressed="false"><span class="case-study-nav__marker" aria-hidden="true"></span><span>[ 02 Building Digital Screens]</span></button>
-      <button class="case-study-nav__item" type="button" data-section-target="case-study-03" aria-pressed="false"><span class="case-study-nav__marker" aria-hidden="true"></span><span>[ 03 Usability Test & Synthesis ]</span></button>
-    </nav>
-
     <!-- Main Scroll Container Structure containing the Inline Header Image and Sections -->
-    <div class="main-scroll-container">
+    <div class="main-scroll-container" id="govtechContent">
       <div class="hero-image-wrapper" id="heroImageWrapper">
         <img
           src="images/GovTech/A11y playground mockup.jpg"
@@ -1214,7 +1193,7 @@
         </div>
       </div>
 
-      <section id="mainContentStart" class="container-fluid py-5" style="background-color: #ffffff">
+      <section id="mainContentStart" class="container-fluid py-5" style="background-color: #f7f7f7">
         <div class="container pt-4 pb-4">
           <div class="row">
             <div class="col-12 text-left">
@@ -1242,8 +1221,8 @@
                   class="col-md-6 col-12 pr-md-5 text-left d-flex flex-column justify-content-center"
                 >
                   <h3 class="hero-purple-quote">
-                    “ How can we empower digital professionals to build more
-                    accessible and inclusive digital services? ”
+                    “How can we empower digital professionals to build more
+                    accessible and inclusive digital services?”
                   </h3>
 
                   <h3 class="main-content4">
@@ -1275,8 +1254,8 @@
                 <div class="col-md-6 col-12 mt-4 mt-md-0 text-left">
                   <div
                     style="
-                      border: 2px solid #715ad8;
-                      background-color: #f8f6ff;
+                      border: 1px solid #eaeaea;
+                      background-color: #f0f0f0;
                       padding: 28px;
                       border-radius: 12px;
                       height: fit-content;
@@ -1346,8 +1325,8 @@
                   </div>
                   <div style="color: #555; font-weight: 350">
                     <i
-                      >5 UX Designers, 4 Software Engineers, 1 Product
-                      Manager</i
+                      >UI/UX Designers, Software Engineers, Product
+                      Managers</i
                     >
                   </div>
                 </div>
@@ -1357,8 +1336,8 @@
         </div>
       </section>
 
-      <div class="container-fluid px-0">
-        <section class="container-fluid px-0" style="background-color: #f8f6ff">
+      <div class="container-fluid px-0" style="background-color: #f7f7f7">
+        <section class="container-fluid px-0" style="background-color: #f0f0f0">
           <div class="container py-3 pt-4 pb-4">
             <div class="row justify-content-center">
               <div class="col-md-12 col-12 text-left">
@@ -1415,7 +1394,7 @@
               <div class="col-md-12 col-12 px-0 text-center">
                 <img
                   class="images-light img-fluid"
-                  src="images/GovTech/A11y.gif"
+                  src="images/GovTech/A11y.webp"
                   alt="a11y Playground interface preview"
                 />
               </div>
@@ -1544,7 +1523,7 @@
           </div>
         </section>
 
-        <section class="container-fluid px-0" style="background-color: #ffffff">
+        <section class="container-fluid px-0" style="background-color: #f7f7f7">
           <div class="container pt-4 pb-4">
             <div class="row justify-content-center pt-5 pb-0">
               <div class="col-md-12 col-12 text-left">
@@ -1562,12 +1541,14 @@
                   >, such as developers, and designers.
                 </h3>
 
-                <div class="challenge-box-dark">
-                  <div class="challenge-label">THE CHALLENGE 🏁</div>
-                  <div class="challenge-text">
-                    "How might we design a visual identity that represents the
-                    a11y Playground website's message of inclusivity for PWDs
-                    while staying consistent with GovTech's digital branding?"
+                <div class="pivot-banner my-3">
+                  <div class="pivot-content">
+                    <span class="pivot-icon">🧭</span>
+                    <p class="pivot-text">
+                      <strong>How might we design a visual identity that represents the
+                      a11y Playground website's message of inclusivity for PWDs
+                      while staying consistent with GovTech's digital branding?</strong>
+                    </p>
                   </div>
                 </div>
 
@@ -1993,7 +1974,7 @@
               <div class="col-md-4 col-12 mb-4 mb-md-0">
                 <div
                   class="card h-100 border-0 rounded-4 overflow-hidden"
-                  style="background-color: #f8f6ff; border-radius: 12px"
+                  style="background-color: #f4effb; border-radius: 12px"
                 >
                   <img
                     src="images/GovTech/13a.png"
@@ -2040,7 +2021,7 @@
               <div class="col-md-4 col-12 mb-4 mb-md-0">
                 <div
                   class="card h-100 border-0 rounded-4 overflow-hidden"
-                  style="background-color: #f8f6ff; border-radius: 12px"
+                  style="background-color: #f4effb; border-radius: 12px"
                 >
                   <img
                     src="images/GovTech/13b.png"
@@ -2086,7 +2067,7 @@
               <div class="col-md-4 col-12 mb-4 mb-md-0">
                 <div
                   class="card h-100 border-0 rounded-4 overflow-hidden"
-                  style="background-color: #f8f6ff; border-radius: 12px"
+                  style="background-color: #f4effb; border-radius: 12px"
                 >
                   <img
                     src="images/GovTech/13c.png"
@@ -2135,7 +2116,7 @@
 
         <section
           class="container-fluid px-0 pb-5"
-          style="background-color: #f8f6fe"
+          style="background-color: #f0f0f0"
         >
           <div class="container pt-4 pb-4">
             <div class="row justify-content-center pt-5 pb-0">
@@ -2285,7 +2266,7 @@
 
             <section
               class="container-fluid px-0 pb-5"
-              style="background-color: #ffffff"
+              style="background-color: #f7f7f7"
             >
               <div class="container pt-4 pb-4">
                 <div class="row justify-content-center pt-5 pb-0">
@@ -2328,7 +2309,7 @@
                 </div>
 
                 <div class="row mx-0 justify-content-center pb-3 pt-0">
-                  <div class="col-md-12 col-12 px-0 text-center">
+                  <div class="col-md-8 col-12 px-0 text-center">
                     <img
                       class="images img-fluid"
                       src="images/GovTech/Roles.svg"
@@ -2378,7 +2359,7 @@
                 <!-- Custom Grid Box -->
                 <div
                   class="card border-0 overflow-hidden my-4"
-                  style="border-radius: 12px; background-color: #f8f6ff"
+                  style="border-radius: 12px; background-color: #f4effb"
                 >
                   <!-- Card Header -->
                   <div
@@ -2558,6 +2539,38 @@
                   </div>
                 </div>
 
+                  <div class="row justify-content-center pt-0 pb-4">
+                      <div class="col-md-12 col-12 p-1 borderbottom"></div>
+                    </div>
+
+                    <aside class="learning-box reveal" aria-labelledby="learning-title">
+                      <div class="learning-box__eyebrow">What I learned 🔖</div>
+                      <h2 class="learning-box__title" id="learning-title">
+                        Inclusive design begins with lived experience and ends with actionable change.
+                      </h2>
+                      <ol class="learning-box__list">
+                        <li class="learning-box__item">
+                          <span class="learning-box__number">01 // Design with users</span>
+                          <p class="learning-box__lesson">
+                            Listening to PWDs uncovered barriers and context that assumptions alone could never reveal, grounding the work in real needs.
+                          </p>
+                        </li>
+                        <li class="learning-box__item">
+                          <span class="learning-box__number">02 // Make accessibility approachable</span>
+                          <p class="learning-box__lesson">
+                            Clear hierarchy, inclusive storytelling and joyful visuals can make complex guidance easier to understand and act on.
+                          </p>
+                        </li>
+                        <li class="learning-box__item">
+                          <span class="learning-box__number">03 // Bridge insight and implementation</span>
+                          <p class="learning-box__lesson">
+                            Actionable recommendations and reusable SVG and Lottie assets helped the team carry the intended experience into production.
+                          </p>
+                        </li>
+                      </ol>
+                    </aside>
+                
+
                 <!-- <div class="row justify-content-center">
             <div class="col-md-12 col-12 pt-0 pb-3 text-left">
               <h3 class="main-content6 text-left"
@@ -2623,6 +2636,8 @@
           </div>
         </section>
 
+           
+
                 <div id="fab-button" class="fab-container">
                   <div class="fab">
                     <svg
@@ -2639,25 +2654,28 @@
                   </div>
                 </div>
 
-                <div class="row justify-content-center pb-5 pt-5">
-                  <div class="col-md-8 col-12 text-center pt-5 pb-5">
+                <div
+                  class="row justify-content-center pb-5 pt-5"
+                  style="background-color: #f7f7f7"
+                >
+                  <div class="col-12 text-center pt-5 pb-5">
                     <h3 class="mb-4" style="color: #555; font-size: 18px">
                       View other works 👀
                     </h3>
-                    <div class="d-flex flex-wrap justify-content-center gap-3">
+                    <div class="d-flex gap-3 other-works-list">
+                      <a href="Changi Airport.html" class="btn btn-outline-work"
+                        >Changi Airport: Baggage Delivery Portal v2.0</a
+                      >
                       <a href="MandaiX.html" class="btn btn-outline-work"
-                        >Mandai X</a
+                        >Mandai X: Validating Ranger Buddies App Features</a
                       >
                       <a href="GovTech.html" class="btn btn-outline-work"
-                        >GovTech a11y Playground</a
+                        >GovTech: a11y Playground Branding &amp; UX Testing</a
                       >
                       <a
                         href="Enhancing Fei Yang Band.html"
                         class="btn btn-outline-work"
-                        >Enhancing Fei Yang Band</a
-                      >
-                      <a href="TheBeeCrisis.html" class="btn btn-outline-work"
-                        >The Bee Crisis</a
+                        >Enhancing Feel Young (飞扬) Band</a
                       >
                     </div>
                   </div>
@@ -2959,32 +2977,6 @@
                     });
                   }
 
-                  const heroWrapper =
-                    document.getElementById("heroImageWrapper");
-                  const heroImg = document.getElementById("heroHeaderImg");
-
-                  const updateHeroOnScroll = () => {
-                    if (window.innerWidth <= 768) {
-                      heroWrapper.style.removeProperty("padding");
-                      heroImg.style.removeProperty("border-radius");
-                      heroImg.style.removeProperty("transform");
-                      return;
-                    }
-
-                    const progress = Math.max(0, Math.min(window.scrollY / 150, 1));
-                    const currentSidePadding = 5 * (1 - progress);
-                    const currentBottomPadding = 3 * (1 - progress);
-                    const currentRadius = 20 * (1 - progress);
-
-                    heroWrapper.style.padding = `${currentSidePadding}rem ${currentSidePadding}rem ${currentBottomPadding}rem ${currentSidePadding}rem`;
-                    heroImg.style.setProperty("border-radius", progress >= 1 ? "0px" : `${currentRadius}px`, "important");
-                    heroImg.style.transform = `scale(${1 + (0.025 * progress)})`;
-                  };
-
-                  window.addEventListener("scroll", updateHeroOnScroll);
-                  window.addEventListener("resize", updateHeroOnScroll);
-                  updateHeroOnScroll();
-
                   if (window.lottie) {
                     const reducedMotion = window.matchMedia(
                       "(prefers-reduced-motion: reduce)",
@@ -3094,72 +3086,5 @@
           </div>
         </section>
       </div>
-    <script>
-      document.addEventListener("DOMContentLoaded", function () {
-        // Mirrors the case-study navigation behaviour in MandaiX.html.
-        var caseStudyNav = document.querySelector(".govtech-case-study-nav");
-        var caseStudyNavToggle = document.querySelector(".govtech-case-study-nav .case-study-nav__toggle");
-        var caseStudyItems = document.querySelectorAll(".govtech-case-study-nav .case-study-nav__item");
-        var caseStudyStart = document.getElementById("mainContentStart");
-        var govTechContent = document.querySelector(".main-scroll-container");
-        var caseStudySections = document.querySelectorAll(".case-study-label[id^='case-study-']");
-
-        if (!caseStudyNav || !caseStudyItems.length || !caseStudyStart || !govTechContent || !caseStudySections.length) return;
-
-        function setActiveCaseStudy(sectionId) {
-          caseStudyItems.forEach(function (item) {
-            item.setAttribute("aria-pressed", String(item.dataset.sectionTarget === sectionId));
-          });
-        }
-
-        function setCaseStudyNavCollapsed(isCollapsed) {
-          if (!caseStudyNav || !caseStudyNavToggle) return;
-          caseStudyNav.classList.toggle("is-collapsed", isCollapsed);
-          caseStudyNavToggle.setAttribute("aria-expanded", String(!isCollapsed));
-          caseStudyNavToggle.setAttribute(
-            "aria-label",
-            isCollapsed ? "Expand case study navigation" : "Collapse case study navigation"
-          );
-        }
-
-        function updateCaseStudyNav() {
-          var heroHasPassed = caseStudyStart.getBoundingClientRect().top <= 58;
-          var footerHasNotStarted = govTechContent.getBoundingClientRect().bottom > window.innerHeight;
-          caseStudyNav.classList.toggle("is-visible", heroHasPassed && footerHasNotStarted);
-
-          if (heroHasPassed && footerHasNotStarted) {
-            var activeSection = caseStudySections[0];
-            caseStudySections.forEach(function (section) {
-              if (section.getBoundingClientRect().top <= window.innerHeight * 0.5) {
-                activeSection = section;
-              }
-            });
-            setActiveCaseStudy(activeSection.id);
-          }
-        }
-
-        caseStudyItems.forEach(function (item) {
-          item.addEventListener("click", function () {
-            var section = document.getElementById(item.dataset.sectionTarget);
-            if (section) {
-              section.scrollIntoView({ behavior: "smooth", block: "start" });
-              setActiveCaseStudy(section.id);
-              item.blur();
-            }
-          });
-        });
-
-        if (caseStudyNavToggle) {
-          caseStudyNavToggle.addEventListener("click", function () {
-            setCaseStudyNavCollapsed(!caseStudyNav.classList.contains("is-collapsed"));
-            caseStudyNavToggle.blur();
-          });
-        }
-
-        window.addEventListener("scroll", updateCaseStudyNav, { passive: true });
-        window.addEventListener("resize", updateCaseStudyNav);
-        updateCaseStudyNav();
-      });
-    </script>
   </body>
 </html>

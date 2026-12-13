@@ -24,3 +24,18 @@ Icon
 Network Trash Folder
 Temporary Items
 .apdisk
+
+# Never publish decrypted Changi case-study working files.
+private/changi/
+Changi Airport_CONFIDENTIAL.decrypted.html
+Changi Airport_CONFIDENTIAL_EDIT.html
+
+# Local reviews and working copies must never be deployed.
+tmp/
+* copy.html
+# Only explicitly public Changi artwork may be published unencrypted.
+images/Changi Airport/*
+!images/Changi Airport/Changi_Airport_Header.png
+!images/Changi Airport/Changi_Thumbnail.png
+!images/Changi Airport/Changi_Thumbnail_big.png
+!images/Changi Airport/Changi_Placeholder.svg

@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /Changi%20Airport_CONFIDENTIAL.html
+Disallow: /Changi Airport_CONFIDENTIAL.html
+Disallow: /changi-confidential-content.enc

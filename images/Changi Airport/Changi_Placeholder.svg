@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+  <title id="title">Changi Airport project placeholder</title>
+  <desc id="desc">A temporary abstract placeholder with an airplane symbol.</desc>
+  <rect width="1200" height="750" fill="#f7edf3"/>
+  <circle cx="600" cy="330" r="170" fill="#af4586" opacity="0.12"/>
+  <path d="M390 343l176-43 118-151c10-13 28-18 43-11 15 7 22 25 16 40l-58 111 119-29c21-5 43 8 48 29 5 22-8 43-29 49l-119 29 103 70c14 9 19 27 12 42-8 15-25 22-41 17L597 430l-176 43-31-130z" fill="#af4586"/>
+  <text x="600" y="585" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#713054">CHANGI AIRPORT</text>
+  <text x="600" y="630" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#8a657a">Project image coming soon</text>
+</svg>

@@ -1,0 +1,2861 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <script src="navigation-cursor.js" defer></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Josie Chan | Changi Airport Baggage Delivery 2.0</title>
+
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Poetsen+One&display=swap"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Caveat:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Carattere&family=IBM+Plex+Sans:ital,wdth,wght@0,75..100,100..700;1,75..100,100..700&"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css"
+      integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm"
+      crossorigin="anonymous"
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" type="image/svg+xml" href="images/Logo1.svg" />
+    <style>
+      .wf-loading * {
+        opacity: 0;
+      }
+
+      /* Navigation */
+      .navbar {
+        padding: 0.4rem 0.8rem;
+        background: #ffffff;
+        border-bottom: 1px solid #eaeaea;
+        z-index: 1030;
+      }
+
+      .nav-link {
+        color: #c3c3c3 !important;
+        font-family: "caveat", cursive;
+        font-weight: 550;
+        font-size: 1.5rem;
+        transition: color 0.2s ease;
+      }
+
+      .nav-link:hover,
+      .nav-button-active .nav-link {
+        color: #007bff !important;
+      }
+
+      /* Hamburger to X Animation */
+      .navbar-toggler {
+        border: none;
+        padding: 10px 10px;
+        outline: none !important;
+      }
+
+      .toggler-icon {
+        width: 24px;
+        height: 2px;
+        background-color: #007bff;
+        display: block;
+        transition: all 0.3s ease-in-out;
+        position: relative;
+      }
+
+      .toggler-icon::before,
+      .toggler-icon::after {
+        content: "";
+        width: 24px;
+        height: 2px;
+        background-color: #007bff;
+        display: block;
+        transition: all 0.3s ease-in-out;
+        position: absolute;
+      }
+
+      .toggler-icon::before {
+        top: -8px;
+      }
+
+      .toggler-icon::after {
+        bottom: -8px;
+      }
+
+      .navbar-toggler:not(.collapsed) .toggler-icon {
+        background-color: transparent;
+      }
+
+      .navbar-toggler:not(.collapsed) .toggler-icon::before {
+        transform: rotate(45deg);
+        top: 0;
+      }
+
+      .navbar-toggler:not(.collapsed) .toggler-icon::after {
+        transform: rotate(-45deg);
+        bottom: 0;
+      }
+
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        --project-cursor-color: #af4586;
+        cursor: url("images/Pencil.svg"), auto;
+        font-family: "IBM Plex Sans", sans-serif;
+        color: #303030;
+        background-color: #1a1a1a;
+        letter-spacing: -0.02rem;
+        padding: 0;
+      }
+
+      /* Footer Styles */
+      .footer-dark {
+        font-family: "IBM Plex Sans", sans-serif;
+        flex-shrink: 0;
+        background-color: #1a1a1a;
+        padding: 6.5rem 0 6.5rem;
+        text-align: center;
+        color: #007bff;
+        position: sticky;
+        bottom: 0;
+        z-index: 1;
+      }
+
+      .footer-text {
+        font-size: 3.8rem;
+        font-weight: 500;
+        margin-bottom: 1.5rem;
+        font-family: "caveat", cursive;
+        color: #f0f0f0;
+      }
+
+      .social-icons a {
+        margin: 0 12px;
+        text-decoration: none;
+        display: inline-block;
+        transition: opacity 0.2s ease;
+      }
+
+      .social-icons a:hover {
+        opacity: 0.6;
+        transform: translateY(-5px);
+      }
+
+      .social-icons img {
+        width: 45px;
+        height: 45px;
+      }
+
+      .copyright-bar {
+        margin-top: 2rem;
+        padding-top: 1.5rem;
+        color: #999;
+        font-size: 0.85rem;
+        opacity: 0.8;
+      }
+
+      .copyright-bar p {
+        margin-bottom: 0;
+      }
+
+      /* Pill Buttons */
+      .btn-outline-work {
+        padding: 8px 16px;
+        margin: 8px;
+        border-radius: 50px !important;
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: #ffffff !important;
+        text-decoration: none !important;
+        display: inline-block;
+        border: none;
+      }
+
+      .btn-outline-work:focus:not(:focus-visible) {
+        outline: none;
+        box-shadow: none !important;
+      }
+
+      .btn-outline-work:nth-child(1) {
+        background-color: #af4586;
+      }
+
+      .btn-outline-work:nth-child(2) {
+        background-color: #07846b;
+      }
+
+      .btn-outline-work:nth-child(3) {
+        background-color: #715ad8;
+      }
+
+      .btn-outline-work:nth-child(4) {
+        background-color: #d63d3f;
+      }
+
+      .btn-outline-work:hover {
+        transform: translateY(-2px);
+        filter: brightness(80%);
+        color: #ffffff !important;
+      }
+
+      .gap-3 {
+        gap: 1rem;
+      }
+
+      .other-works-list {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 0 1rem;
+      }
+
+      .other-works-list .btn-outline-work {
+        flex: 0 1 auto;
+      }
+
+      .accordion-body {
+        padding: 0;
+        font-size: 14px;
+        font-weight: 350;
+        line-height: 1.3;
+        color: #666;
+        font-family: "IBM Plex Sans", sans-serif;
+        font-style: italic;
+      }
+
+      .content-media-image {
+        display: block;
+        width: 100%;
+        border-radius: 12px;
+      }
+
+      .images-light {
+        border-radius: 12px;
+      }
+
+      .content-media-grid {
+        display: grid;
+        gap: 1rem;
+        width: 100%;
+      }
+
+      .content-media-grid--two {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .content-media-grid--four {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      @media (max-width: 767.98px) {
+        .content-media-grid--two {
+          grid-template-columns: 1fr;
+        }
+
+        .content-media-grid--four {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      /* Image Slider Styles */
+      .image-slider-container {
+        max-width: 100%;
+        margin: 0 auto;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+        border: 1px solid #eaeaea;
+      }
+
+      .slider-images-region {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr;
+        background: #f5f5f5;
+        border-radius: 12px 12px 0 0;
+      }
+
+      .slider-wrapper {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        background: #f5f5f5;
+        overflow: hidden;
+        border-radius: 12px 12px 0 0;
+      }
+
+      .slider-content {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .slider-image {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .slider-panels-region {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr;
+        background: #f6edf2;
+        border-radius: 0 0 12px 12px;
+        border-top: 1px solid #eaeaea;
+      }
+
+      .slider-panel {
+        grid-column: 1;
+        grid-row: 1;
+        opacity: 0;
+        visibility: hidden;
+        transition:
+          opacity 0.3s ease,
+          visibility 0.3s ease;
+        padding: 25px;
+        text-align: left;
+      }
+
+      .slider-panel.active {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .slider-title {
+        font-size: 22px;
+        font-weight: 600;
+        margin: 0 0 8px 0;
+        color: #1a1a1a;
+        font-family: "IBM Plex Sans", sans-serif;
+        letter-spacing: -0.02rem;
+      }
+
+      .slider-description {
+        font-size: 14px;
+        font-weight: 400;
+        margin: 0;
+        color: #666;
+        line-height: 1.4;
+        font-family: "IBM Plex Sans", sans-serif;
+      }
+
+      .slider-nav {
+        position: absolute;
+        top: 50%;
+        width: 100%;
+        transform: translateY(-50%);
+        display: flex;
+        justify-content: space-between;
+        pointer-events: none;
+        z-index: 20;
+        padding: 0 15px;
+        box-sizing: border-box;
+      }
+
+      .slider-arrow {
+        width: 50px;
+        height: 50px;
+        background: rgba(255, 255, 255, 0.9);
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: all;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        color: #af4586;
+        font-size: 24px;
+        font-weight: bold;
+      }
+
+      .slider-arrow:hover {
+        background: white;
+        transform: scale(1.1);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+      }
+
+      .slider-arrow-left::after {
+        content: "\2039";
+        font-size: 32px;
+        margin-right: 3px;
+      }
+
+      .slider-arrow-right::after {
+        content: "\203a";
+        font-size: 32px;
+        margin-left: 3px;
+      }
+
+      .slider-dots {
+        position: absolute;
+        bottom: 14px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+        z-index: 30;
+        padding: 0;
+        background: transparent;
+        pointer-events: all;
+      }
+
+      .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.55);
+        cursor: pointer;
+        border: none;
+        transition: all 0.3s ease;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+        flex-shrink: 0;
+      }
+
+      .dot.active {
+        background: #af4586;
+        transform: scale(1.3);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+      }
+
+      .dot:hover {
+        background: #af4586;
+      }
+
+      .slider-slide {
+        grid-column: 1;
+        grid-row: 1;
+        opacity: 0;
+        visibility: hidden;
+        transition:
+          opacity 0.3s ease,
+          visibility 0.3s ease;
+      }
+
+      .slider-slide.active {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      /* Reference Section Styling */
+      .hero-changi-section {
+        background-color: #af4586;
+        color: #ffffff;
+        font-family: "IBM Plex Sans", sans-serif;
+        text-align: center;
+        padding: 2rem 2rem;
+      }
+
+      .hero-changi-title {
+        font-size: 3rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        letter-spacing: -0.03rem;
+      }
+
+      .tag-container {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-bottom: 0rem;
+      }
+
+      .tag {
+        background-color: #ffffff;
+        color: #af4586;
+        padding: 0.4rem 1.2rem;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+
+      .hero-changi-quote {
+        font-size: 1.8rem;
+        font-weight: 450;
+        font-family: "IBM Plex Sans", sans-serif;
+        color: #af4586;
+        max-width: 900px;
+        margin: 0 auto;
+        line-height: 1.1;
+      }
+
+      .hero-image-wrapper {
+        width: 100%;
+        overflow: hidden;
+        background-color: #af4586;
+        padding: 3rem 1.25rem 0rem;
+      }
+
+      .hero-image-wrapper img {
+        width: 100%;
+        max-width: 950px;
+        height: auto;
+        margin: 0 auto;
+        display: block;
+        border-radius: 12px;
+        /* box-shadow: 0 18px 42px rgba(83, 21, 60, 0.2); */
+      }
+
+      .main-scroll-container {
+        flex: 1 0 auto;
+        position: relative;
+        z-index: 10;
+        margin-top: 0;
+        background-color: #f7f7f7;
+        display: block;
+        border-bottom-left-radius: 80px;
+        border-bottom-right-radius: 80px;
+        overflow: hidden;
+      }
+
+      /* Match the centered 10-column content rail used on MandaiX. */
+      @media (min-width: 769px) {
+        #changiContent section > .container,
+        #changiContent .hero-changi-section > .hero-changi-title,
+        #changiContent .hero-changi-section > .row,
+        #changiContent > .container-fluid > .row {
+          width: calc(100% - 2.5rem);
+          margin-left: auto !important;
+          margin-right: auto !important;
+        }
+      }
+
+      @media (min-width: 769px) and (max-width: 991.98px) {
+        .hero-image-wrapper img {
+          max-width: 600px;
+        }
+
+        #changiContent section > .container,
+        #changiContent .hero-changi-section > .hero-changi-title,
+        #changiContent .hero-changi-section > .row,
+        #changiContent > .container-fluid > .row {
+          max-width: 600px;
+        }
+      }
+
+      @media (min-width: 992px) and (max-width: 1199.98px) {
+        .hero-image-wrapper img {
+          max-width: 800px;
+        }
+
+        #changiContent section > .container,
+        #changiContent .hero-changi-section > .hero-changi-title,
+        #changiContent .hero-changi-section > .row,
+        #changiContent > .container-fluid > .row {
+          max-width: 800px;
+        }
+      }
+
+      @media (min-width: 1200px) {
+        #changiContent section > .container,
+        #changiContent .hero-changi-section > .hero-changi-title,
+        #changiContent .hero-changi-section > .row,
+        #changiContent > .container-fluid > .row {
+          max-width: 950px;
+        }
+      }
+
+      /* Custom Activity Card component */
+      .activity-card {
+        border-radius: 12px;
+        border-color: #eaeaea;
+        border-width: 1px;
+        border-style: solid;
+        overflow: hidden;
+        background-color: #d8eff5;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        font-family: "IBM Plex Sans", sans-serif;
+        width: 100%;
+      }
+
+      .activity-card-body {
+        padding: 1.3rem 1.3rem;
+      }
+
+      .activity-badge {
+        font-family: "Caveat", cursive, sans-serif;
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: #2b5c9e;
+        line-height: 1;
+        letter-spacing: -0.05rem;
+      }
+
+      .activity-title {
+        font-family: "IBM Plex Sans", sans-serif;
+        color: #2b5c9e;
+        font-weight: 550;
+        font-size: 1.5rem;
+        letter-spacing: -0.03rem;
+        margin-bottom: 1.25rem;
+      }
+
+      .activity-desc {
+        color: #2b5c9e;
+        font-size: 1rem;
+        line-height: 1.3;
+        font-weight: 500;
+        margin-bottom: 2rem;
+      }
+
+      .activity-meta-label {
+        color: #8daec9;
+        font-size: 0.85rem;
+        font-weight: 550;
+        font-style: italic;
+        margin-bottom: 0.4rem;
+      }
+
+      .activity-pill {
+        background-color: #ffffff;
+        color: #2b5c9e;
+        padding: 0.35rem 1.25rem;
+        border-radius: 50px;
+        font-size: 0.95rem;
+        font-weight: 500;
+        display: inline-block;
+      }
+
+      .activity-card-footer {
+        background-color: #2b5c9e;
+        color: #ffffff;
+        text-align: center;
+        padding: 0.75rem 1.5rem;
+        font-size: 0.95rem;
+        font-weight: 500;
+      }
+
+      .activity-card-img-wrapper {
+        border-radius: 12px;
+        overflow: hidden;
+      }
+
+      .activity-card-img-wrapper img {
+        width: 100%;
+        height: auto;
+        display: block;
+        object-fit: cover;
+      }
+
+      /* Global Card Border Updates */
+      .card {
+        border: 1px solid #eaeaea !important;
+      }
+
+      /* Enforced Global Mobile Settings with Correct Side Padding */
+      @media (max-width: 768px) {
+        .main-scroll-container {
+          border-bottom-left-radius: 0 !important;
+          border-bottom-right-radius: 0 !important;
+        }
+
+        .hero-image-wrapper {
+          padding: 0 !important;
+        }
+
+        .hero-image-wrapper img {
+          border-radius: 0 !important;
+          box-shadow: none;
+        }
+
+        .hero-changi-section {
+          padding: 1.5rem 1.25rem !important;
+        }
+
+        .hero-changi-title {
+          font-size: 2.2rem;
+        }
+
+        .hero-changi-quote {
+          font-size: 1.25rem;
+        }
+
+        .container {
+          padding-left: 1.25rem !important;
+          padding-right: 1.25rem !important;
+        }
+
+        .container-fluid {
+          padding-left: 0 !important;
+          padding-right: 0 !important;
+        }
+
+        .row {
+          margin-left: 0 !important;
+          margin-right: 0 !important;
+        }
+
+        .col-12,
+        .col-md-10,
+        .col-md-12 {
+          padding-left: 0 !important;
+          padding-right: 0 !important;
+        }
+
+        .slider-title {
+          font-size: 18px;
+        }
+
+        .slider-description {
+          font-size: 12px;
+        }
+
+        .slider-arrow {
+          width: 36px;
+          height: 36px;
+          font-size: 18px;
+        }
+
+        .slider-panel {
+          padding: 20px 15px;
+        }
+
+        .dot {
+          width: 8px;
+          height: 8px;
+        }
+
+        .activity-card-body {
+          padding: 1.5rem;
+        }
+
+        .activity-title {
+          font-size: 1.25rem;
+        }
+      }
+
+      /* Scroll animations structure sync */
+      #faderhome {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: white;
+        z-index: 9999;
+        pointer-events: none;
+        transition: opacity 0.5s ease-in-out;
+      }
+
+      .fade-out {
+        opacity: 0;
+      }
+
+      .fade-in {
+        opacity: 1;
+      }
+
+      .reveal,
+      .port-card {
+        opacity: 0;
+        transform: translateY(40px);
+        transition:
+          opacity 1.1s cubic-bezier(0.25, 1, 0.5, 1),
+          transform 1.1s cubic-bezier(0.25, 1, 0.5, 1);
+        will-change: transform, opacity;
+      }
+
+      .reveal.active,
+      .port-card.revealed {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Case Study Labels & Typography */
+      .case-study-label {
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: #af4586;
+        letter-spacing: 0.05rem;
+        text-transform: uppercase;
+        margin-bottom: 0.75rem;
+        font-family: "IBM Plex Sans", sans-serif;
+      }
+
+      .case-study-title {
+        font-size: 2.5rem;
+        font-weight: 600;
+        color: #1a1a1a;
+        letter-spacing: -0.04rem;
+        margin-bottom: 1.5rem;
+        font-family: "IBM Plex Sans", sans-serif;
+      }
+
+      /* Challenge Box Styling */
+      .challenge-box-light {
+        border: 1px solid #eaeaea;
+        border-left: 5px solid #af4586;
+        border-radius: 8px;
+        padding: 1.5rem 2rem;
+        background-color: #ffffff;
+        margin-bottom: 2rem;
+      }
+
+      .balanced-card-spacing {
+        padding-bottom: 2rem !important;
+      }
+
+      .challenge-box-dark {
+        border: 1px solid #eaeaea;
+        border-left: 5px solid #af4586;
+        border-radius: 8px;
+        padding: 1.5rem 2rem;
+        background-color: #ffffff;
+        margin-bottom: 2rem;
+      }
+
+      .challenge-label {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #af4586;
+        letter-spacing: 0.05rem;
+        margin-bottom: 0.5rem;
+        font-family: "IBM Plex Sans", sans-serif;
+        text-transform: uppercase;
+      }
+
+      /* Scenario cards: compact, typographic treatment based on the
+         design-decision card, adapted to the Changi pink palette. */
+      .scenario-box {
+        border: 1px solid #eadde5;
+        border-left: 5px solid #af4586;
+        border-radius: 8px;
+        padding: 1.6rem 2rem 1.45rem;
+        background-color: #f6edf2;
+        margin-bottom: 2rem;
+      }
+
+      .scenario-box .challenge-label {
+        margin-bottom: 0.75rem;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.06rem;
+      }
+
+      .scenario-box .main-content4 {
+        margin: 0 0 0.85rem;
+        padding: 0 !important;
+        color: #4a4548;
+        font-family: "IBM Plex Sans", sans-serif;
+        font-size: 0.95rem;
+        font-weight: 600;
+        line-height: 1.45;
+        letter-spacing: -0.015rem;
+      }
+
+      .scenario-box .main-content4:last-child {
+        margin-bottom: 0;
+      }
+
+      @media (max-width: 768px) {
+        .scenario-box {
+          padding: 1.4rem 1.5rem 1.25rem;
+        }
+      }
+
+      .challenge-text,
+      .cs-card-text {
+        font-size: 0.95rem;
+        font-weight: 400;
+        line-height: 1.3;
+        color: #4a4a4a;
+        font-family: "IBM Plex Sans", sans-serif;
+      }
+
+      /* General Cards Styling */
+      .cs-card {
+        border-radius: 12px;
+        padding: 2rem;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+      }
+
+      .cs-card-dark {
+        border: 1px solid #eaeaea;
+        background-color: #efd9e6;
+        color: #af4586;
+      }
+
+      .cs-card-light {
+        border: 1px solid #eaeaea;
+        background-color: #f6edf2;
+        color: #af4586;
+      }
+
+      .cs-card-number {
+        font-family: "caveat", cursive;
+        font-size: 1.7rem;
+        font-weight: 550;
+        line-height: 1;
+        margin-bottom: 1rem;
+      }
+
+      .cs-card-dark .cs-card-number {
+        color: #af4586;
+      }
+
+      .cs-card-light .cs-card-number {
+        color: #af4586;
+      }
+
+      .outcome-metric {
+        font-family: "IBM Plex Sans", sans-serif;
+        font-size: 1.75rem;
+        font-weight: 550;
+        line-height: 1;
+        letter-spacing: -0.02rem;
+        white-space: nowrap;
+      }
+
+      .outcome-metric-label {
+        display: block;
+        margin-top: 0.4rem;
+        font-size: 1rem;
+        font-weight: 550;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        white-space: normal;
+      }
+
+      .cs-card-title {
+        font-size: 1.25rem;
+        font-weight: 550;
+        margin-bottom: 0.5rem;
+        font-family: "IBM Plex Sans", sans-serif;
+      }
+
+      .cs-card-dark .cs-card-title {
+        color: #1a1a1a;
+      }
+
+      .cs-card-light .cs-card-title {
+        color: #1a1a1a;
+      }
+
+      .cs-card-text {
+        margin-bottom: 0;
+      }
+
+      .cs-card-dark .cs-card-text {
+        color: #4a4a4a;
+      }
+
+      .cs-card-light .cs-card-text {
+        color: #4a4a4a;
+      }
+
+      /* Objectives Cards for Case Study 02 */
+      .cs-objective-card {
+        background-color: #f3f6f4;
+        border-radius: 12px;
+        padding: 2rem 1.5rem;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .cs-objective-card .cs-card-number {
+        color: #af4586;
+      }
+
+      .cs-objective-text {
+        font-size: 0.95rem;
+        line-height: 1.5;
+        color: #4a4a4a;
+        margin-bottom: 0;
+        font-family: "IBM Plex Sans", sans-serif;
+      }
+
+      /* Pivot Banner Styling */
+      .pivot-banner {
+        background-color: #0b5f31;
+        border-radius: 12px;
+        padding: 1.5rem 2rem;
+        color: #ffffff;
+      }
+
+      .pivot-content {
+        display: flex;
+        align-items: center;
+        gap: 1.25rem;
+      }
+
+      .pivot-icon {
+        font-size: 2.25rem;
+        line-height: 1;
+        flex-shrink: 0;
+      }
+
+      .pivot-text {
+        font-size: 1rem;
+        line-height: 1.5;
+        margin-bottom: 0;
+        font-family: "IBM Plex Sans", sans-serif;
+      }
+
+      .pivot-text strong {
+        font-weight: 700;
+      }
+
+      /* Card banner */
+      .card-container {
+        font-family: "IBM Plex Sans", sans-serif;
+        border-radius: 12px;
+        overflow: hidden;
+        max-width: 850px;
+        width: 100%;
+        margin: 20px auto;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      }
+
+      /* Top Banner */
+      .top-banner {
+        background-color: #085028;
+        color: #c0e3b9;
+        padding: 18px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        font-size: 1.05rem;
+        text-align: center;
+      }
+
+      .top-banner strong {
+        color: #ffffff;
+        font-weight: 700;
+      }
+
+      .check-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #27ae60;
+        color: #ffffff;
+        border-radius: 4px;
+        width: 20px;
+        height: 20px;
+        font-size: 13px;
+        font-weight: bold;
+        flex-shrink: 0;
+      }
+
+      /* Bottom Grid */
+      .bottom-grid {
+        background-color: #b7d794;
+        display: flex;
+        color: #085028;
+      }
+
+      .grid-column {
+        flex: 1;
+        padding: 24px;
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+      }
+
+      .grid-column:first-child {
+        border-right: 1px solid rgba(8, 80, 40, 0.15);
+      }
+
+      .avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        object-fit: cover;
+        flex-shrink: 0;
+      }
+
+      .column-text {
+        font-size: 1rem;
+        line-height: 1.35;
+        margin: 0;
+        font-weight: 500;
+      }
+
+      .column-text em {
+        font-style: italic;
+        font-weight: 600;
+      }
+
+      /* Responsive adjustments for mobile */
+      @media (max-width: 600px) {
+        .bottom-grid {
+          flex-direction: column;
+        }
+
+        .grid-column:first-child {
+          border-right: none;
+          border-bottom: 1px solid rgba(8, 80, 40, 0.15);
+        }
+
+        .top-banner {
+          font-size: 0.95rem;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .case-study-title {
+          font-size: 1.75rem;
+        }
+
+        .main-content4 {
+          font-size: 0.95rem;
+        }
+
+        .cs-card {
+          padding: 1.5rem;
+        }
+
+        .cs-objective-card {
+          padding: 1.5rem;
+        }
+
+        .pivot-banner {
+          padding: 1.25rem 1.5rem;
+        }
+
+        .pivot-content {
+          gap: 0.75rem;
+        }
+      }
+
+      .takeaway-card {
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 16px 24px;
+        max-width: 650px;
+        width: 100%;
+        box-shadow: 0 4px 12px rgba(43, 96, 165, 0.08);
+        border-left: 5px solid var(--primary-blue);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        box-sizing: border-box;
+      }
+
+      .takeaway-badge {
+        background-color: rgba(43, 96, 165, 0.1);
+        color: var(--primary-blue);
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        padding: 6px 12px;
+        border-radius: 6px;
+        white-space: nowrap;
+      }
+
+      .takeaway-text {
+        color: var(--text-dark);
+        font-size: 0.98rem;
+        font-weight: 500;
+        line-height: 1.4;
+        margin: 0;
+      }
+
+      /* Activity Dropdown Styles */
+      .activity-dropdown-section {
+        margin-top: 15px;
+      }
+
+      .activity-dropdown-toggle {
+        width: 100%;
+        background-color: #2b5c9e;
+        color: #ffffff;
+        border: none;
+        outline: none !important;
+        box-shadow: none !important;
+        padding: 14px 20px;
+        border-radius: 0 0 12px 12px;
+        font-size: 1rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+        font-family: "IBM Plex Sans", sans-serif;
+        margin-top: 0;
+      }
+
+      .activity-dropdown-toggle:hover,
+      .activity-dropdown-toggle:focus {
+        background-color: #2b5c9e;
+        outline: none !important;
+        box-shadow: none !important;
+      }
+
+      .activity-dropdown-toggle svg {
+        transition: transform 0.3s ease;
+      }
+
+      .activity-dropdown-toggle.active svg {
+        transform: rotate(180deg);
+      }
+
+      .activity-dropdown-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease-out;
+        background-color: #2b5c9e;
+        border-radius: 0;
+        margin-top: 0;
+      }
+
+      .activity-dropdown-content-inner {
+        padding: 20px 10px 0 10px;
+        text-align: center;
+        background-color: #2b5c9e;
+        overflow: hidden;
+      }
+
+      .activity-dropdown-content-inner img {
+        width: 100%;
+        max-width: none;
+        display: block;
+        margin-bottom: -8px;
+        clip-path: inset(0px 0px 8px 0px);
+      }
+
+      /* Mission End and Stats Custom Cards */
+      .eom-card {
+        background-color: #e6f3f8;
+        border-radius: 12px;
+        padding: 2rem;
+        margin-bottom: 1.5rem;
+        font-family: "IBM Plex Sans", sans-serif;
+      }
+
+      .eom-badge {
+        background-color: #3b609c;
+        color: #ffffff;
+        padding: 4px 16px;
+        border-radius: 50px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        display: inline-block;
+        margin-bottom: 1.5rem;
+      }
+
+      .eom-title {
+        color: #3b609c;
+        font-weight: 550;
+        font-size: 1.05rem;
+        margin-bottom: 0.75rem;
+      }
+
+      .perk-card {
+        background-color: #3b609c;
+        border-radius: 8px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+      }
+
+      .perk-img {
+        width: 100%;
+        height: 130px;
+        object-fit: cover;
+        background-color: #ccc;
+      }
+
+      .perk-text {
+        color: #ffffff;
+        padding: 12px;
+        text-align: center;
+        font-family: "Poetsen One", sans-serif;
+        font-weight: 400;
+        font-size: 1rem;
+        line-height: 1.2;
+        flex-grow: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        letter-spacing: 0.5px;
+      }
+
+      .plus-sign {
+        color: #3b609c;
+        font-size: 2.5rem;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .outcomes-card {
+        background-color: #d8eff5;
+        border-width: 1px;
+        border-style: solid;
+        border-color: #eaeaea;
+        border-radius: 12px;
+        padding: 1.5rem 1.5rem;
+        color: #ffffff;
+        font-family: "IBM Plex Sans", sans-serif;
+        width: 100%;
+      }
+
+      .outcomes-badge {
+        background-color: #ffffff;
+        color: #3b609c;
+        padding: 4px 16px;
+        border-radius: 50px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        display: inline-block;
+        margin-bottom: 1rem;
+      }
+
+      .outcomes-subtitle {
+        text-align: center;
+        font-size: 1.3rem;
+        font-style: italic;
+        font-weight: 550;
+        margin-bottom: 2rem;
+        color: #2b5c9e;
+      }
+
+      .stat-box {
+        text-align: center;
+        margin-bottom: 0rem;
+      }
+
+      .stat-num {
+        font-size: 4rem;
+        font-weight: 600;
+        line-height: 1;
+        margin-bottom: 0.5rem;
+        color: #2b5c9e;
+      }
+
+      .stat-label {
+        font-size: 1.1rem;
+        font-weight: 400;
+        color: #2b5c9e;
+      }
+
+      .outcome-img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        border-radius: 8px;
+        background-color: #ccc;
+      }
+
+      @media (max-width: 768px) {
+        .stat-num {
+          font-size: 3rem;
+        }
+
+        .outcome-img {
+          height: 180px;
+        }
+
+        .eom-card,
+        .outcomes-card {
+          padding: 1.5rem;
+        }
+      }
+
+      /* Backend and stakeholder system map */
+      .system-map {
+        --system-map-accent: #c34591;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+        gap: 3rem;
+        width: 100%;
+        padding: 1.25rem 0 0.25rem;
+        text-align: left;
+      }
+
+      .system-map__heading {
+        margin: 0 0 0.8rem;
+        color: var(--system-map-accent);
+        font-size: 1.35rem;
+        font-weight: 600;
+        line-height: 1.2;
+        text-align: center;
+      }
+
+      .system-map__cards {
+        display: grid;
+        gap: 0.9rem;
+      }
+
+      .system-map__cards--stakeholders {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .system-map__card {
+        display: grid;
+        grid-template-columns: 70px minmax(0, 1fr);
+        align-items: center;
+        min-height: 94px;
+        padding: 1rem 1.15rem;
+        border: 1px solid #eaeaea;
+        border-radius: 12px;
+        background: #ffffff;
+      }
+
+      .system-map__icon {
+        width: 56.25px;
+        height: 56.25px;
+        color: var(--system-map-accent);
+      }
+
+      .system-map__icon img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .system-map__title {
+        margin: 0 0 0.2rem;
+        color: var(--system-map-accent);
+        font-size: 1rem;
+        font-weight: 600;
+        line-height: 1.25;
+      }
+
+      .system-map__description {
+        margin: 0;
+        color: #262626;
+        font-size: 0.88rem;
+        font-weight: 400;
+        line-height: 1.3;
+      }
+
+      @media (max-width: 991.98px) {
+        .system-map {
+          grid-template-columns: 1fr;
+          gap: 1.5rem;
+        }
+      }
+
+      @media (max-width: 575.98px) {
+        .system-map__cards--stakeholders {
+          grid-template-columns: 1fr;
+        }
+
+        .system-map__card {
+          grid-template-columns: 60px minmax(0, 1fr);
+          min-height: 86px;
+          padding: 0.9rem 1rem;
+        }
+
+        .system-map__icon {
+          width: 47.5px;
+          height: 47.5px;
+        }
+      }
+    </style>
+    <style>
+      :root {
+        --selection-color: #af4586;
+        --scrollbar-color: #af4586;
+        --scrollbar-hover: #05614e;
+      }
+    </style>
+    <style>
+      /* Consistent separation between section headings and their body copy. */
+      h3.main-content6 + h3.main-content4 {
+        margin-top: 1.25rem;
+        padding-top: 1rem !important;
+      }
+
+      .confidential-access {
+        width: 100%;
+        margin: 0;
+        padding: 0.9rem 1rem;
+        border: 1px solid #af4586;
+        border-radius: 14px;
+        background: #af4586;
+        text-align: left;
+      }
+
+      .confidential-access__content {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+      }
+
+      .confidential-access__icon {
+        flex: 0 0 auto;
+        align-self: center;
+        font-size: 2rem;
+        line-height: 1;
+        text-align: center;
+      }
+
+      .confidential-access__body {
+        min-width: 0;
+        flex: 1;
+        text-align: left;
+      }
+
+      .confidential-access__label {
+        display: block;
+        margin-bottom: 0.6rem;
+        color: #ffffff;
+        font-size: 0.92rem;
+        font-weight: 600;
+      }
+
+      .confidential-access__controls {
+        display: flex;
+        justify-content: flex-start;
+        gap: 0.65rem;
+      }
+
+      .confidential-access__input {
+        min-width: 0;
+        width: 50%;
+        flex: 0 1 50%;
+        padding: 0.5rem 0.75rem;
+        border: 1px solid #d6b1c8;
+        border-radius: 9px;
+        background: #ffffff;
+        color: #303030;
+        font: inherit;
+      }
+
+      .confidential-access__input:focus {
+        border-color: #af4586;
+        outline: 3px solid rgba(175, 69, 134, 0.14);
+      }
+
+      .confidential-access__button {
+        padding: 0.5rem 1rem;
+        border: 0;
+        border-radius: 9px;
+        background: #ffffff;
+        color: #af4586;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .confidential-access__button:hover,
+      .confidential-access__button:focus-visible {
+        background: #f6edf2;
+      }
+
+      .confidential-access__button:disabled {
+        cursor: wait;
+        opacity: 0.65;
+      }
+
+      .confidential-access__status {
+        margin: 0;
+        color: #ffffff;
+        font-size: 0.86rem;
+      }
+
+      .confidential-access__status:not(:empty) {
+        margin-top: 0.55rem;
+      }
+
+      /* Closing reflection: based on the challenge-card treatment, with a
+         secondary accent and divided takeaways to give it its own identity. */
+      .learning-box {
+        padding: 1.5rem 2rem;
+        border: 1px solid #eaeaea;
+        border-left: 5px solid #af4586;
+        border-radius: 8px;
+        background: #ffffff;
+      }
+
+      .learning-box__eyebrow {
+        margin-bottom: 0.5rem;
+        color: #af4586;
+        font-family: "IBM Plex Sans", sans-serif;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.05rem;
+        text-transform: uppercase;
+      }
+
+      .learning-box__title {
+        max-width: 800px;
+        margin: 0 0 1.5rem;
+        color: #1a1a1a;
+        font-family: "IBM Plex Sans", sans-serif;
+        font-size: 1.25rem;
+        font-weight: 550;
+        line-height: 1.3;
+      }
+
+      .learning-box__list {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin: 0;
+        padding: 0;
+        border-top: 1px solid #e6e6e6;
+        list-style: none;
+      }
+
+      .learning-box__item {
+        padding: 1.5rem 1.5rem 0 0;
+      }
+
+      .learning-box__item + .learning-box__item {
+        padding-left: 1.5rem;
+        border-left: 1px solid #e6e6e6;
+      }
+
+      .learning-box__number {
+        display: block;
+        margin-bottom: 0.65rem;
+        color: #af4586;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.78rem;
+        font-weight: 600;
+      }
+
+      .learning-box__lesson {
+        margin: 0;
+        color: #4a4a4a;
+        font-family: "IBM Plex Sans", sans-serif;
+        font-size: 0.95rem;
+        font-weight: 400;
+        line-height: 1.3;
+      }
+
+      @media (max-width: 575.98px) {
+        .confidential-access__controls {
+          align-items: stretch;
+          flex-direction: column;
+        }
+
+        .confidential-access__input {
+          width: 100%;
+          flex-basis: auto;
+        }
+
+        .learning-box__list {
+          grid-template-columns: 1fr;
+        }
+
+        .learning-box__item {
+          padding: 1.25rem 0;
+        }
+
+        .learning-box__item + .learning-box__item {
+          padding-left: 0;
+          border-top: 1px solid #e6e6e6;
+          border-left: 0;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="site-shell.css" />
+  </head>
+
+  <body>
+    <div id="faderhome"></div>
+    <svg id="fader"></svg>
+
+    <!-- Nav bar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <img src="images/Logo2.svg" alt="Josie Logo" height="30" />
+        </a>
+        <button
+          class="navbar-toggler collapsed"
+          type="button"
+          data-toggle="collapse"
+          data-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ml-auto">
+            <li class="nav-item nav-button-active active">
+              <a class="nav-link px-3" href="index.html">Work</a>
+            </li>
+            <li class="nav-item"></li>
+            <li class="nav-item">
+              <a class="nav-link px-3" href="About.html">About</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Scroll Container Structure containing the Inline Header Image and Sections -->
+    <div class="main-scroll-container" id="changiContent">
+      <div class="hero-image-wrapper" id="heroImageWrapper">
+        <img
+          src="images/Changi Airport/Changi_Airport_Header.png"
+          id="heroHeaderImg"
+          alt="Changi Airport baggage delivery header image"
+        />
+      </div>
+
+      <!-- Hero Text Branding Area -->
+      <div class="hero-changi-section">
+        <h1 class="hero-changi-title">Changi Airport Baggage Delivery 2.0</h1>
+        <div class="row justify-content-center pb-2 pt-2 mx-0">
+          <div class="tag-container">
+            <span class="tag" style="background: #ffffff; color: #af4586"
+              >UI/UX</span
+            >
+            <span class="tag" style="background: #ffffff; color: #af4586"
+              >B2B Complex Operational Tool</span
+            >
+            <span class="tag" style="background: #ffffff; color: #af4586"
+              >2026</span
+            >
+          </div>
+        </div>
+      </div>
+
+      <section
+        class="container-fluid py-5"
+        id="mainContentStart"
+        style="background-color: #f7f7f7"
+      >
+        <div class="container pt-4 pb-4">
+          <div class="row">
+            <div class="col-12 text-left">
+              <!-- Row 1: PROJECT OVERVIEW Label Only -->
+              <div class="row">
+                <div class="col-12 text-left mb-3">
+                  <div
+                    class="case-study-label"
+                    style="
+                      font-size: 0.85rem;
+                      font-weight: 700;
+                      color: #af4586;
+                      letter-spacing: 0.05rem;
+                    "
+                  >
+                    PROJECT OVERVIEW
+                  </div>
+                </div>
+              </div>
+
+              <!-- Top Overview & Card Row -->
+              <div class="row align-items-stretch">
+                <!-- Left Column: Overview -->
+                <div
+                  class="col-md-6 col-12 pr-md-5 text-left d-flex flex-column justify-content-center"
+                >
+                  <h3 class="hero-changi-quote how-might-we-intro">
+                    “How might we reduce the manual work required to activate
+                    and manage baggage delivery during arrival delays?”
+                  </h3>
+
+                  <h3 class="main-content4">
+                    <a
+                      class="text-link"
+                      href="https://www.changiairport.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Changi Airport's</a
+                    >
+                    DIVA (Digital, Innovation, Ventures &amp; Analytics) digital
+                    team primarily creates products from MVP to launch. I
+                    contributed to version 2.0 of an internal baggage
+                    operational product, translating system and user needs into
+                    clear flows, intuitive interfaces, and scalable design
+                    solutions through an agile collaboration.
+                  </h3>
+                </div>
+
+                <!-- Right Column: My Contributions Box -->
+                <div class="col-md-6 col-12 mt-4 mt-md-0 text-left">
+                  <div
+                    style="
+                      border: 1px solid #eaeaea;
+                      background-color: #f0f0f0;
+                      padding: 28px;
+                      border-radius: 12px;
+                      height: fit-content;
+                    "
+                  >
+                    <h3
+                      class="case-study-label text-left pt-0 pb-3"
+                      style="color: #af4586"
+                    >
+                      My contributions
+                    </h3>
+                    <ul
+                      style="
+                        list-style: none;
+                        padding-left: 0;
+                        margin-bottom: 0;
+                        color: #4a4a4a;
+                        font-size: 0.95rem;
+                        font-weight: 350;
+                      "
+                    >
+                      <li class="mb-2">
+                        <i>
+                          <li class="mb-2">
+                            • Worked closely with the Product Owner and Solution
+                            Architect to clarify evolving requirements.
+                          </li>
+                          <li class="mb-2">
+                            • Translated complex operational rules and backend
+                            events into clear system states across admin and
+                            passenger-facing UI flows.
+                          </li>
+                          <li>
+                            • Conducted quality assurance (QA) testing of the
+                            developed product to align implementation with the
+                            design.
+                          </li>
+                        </i>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Divider Line -->
+              <hr
+                style="
+                  border-top: 1px solid #e0e0e0;
+                  margin-top: 1rem;
+                  margin-bottom: 3rem;
+                "
+              />
+
+              <!-- Bottom Metadata Row: Timeline & Team -->
+              <div class="row">
+                <div class="col-md-3 col-6 text-left">
+                  <div class="case-study-label" style="color: #af4586">
+                    Timeline
+                  </div>
+                  <div style="color: #555; font-weight: 350">
+                    <i>1 month</i>
+                  </div>
+                </div>
+                <div class="col-md-9 col-6 text-left">
+                  <div class="case-study-label" style="color: #af4586">
+                    Team
+                  </div>
+                  <div style="color: #555; font-weight: 350">
+                    <i
+                      >UI/UX Designer, Product Owner, Product Manager, Solution Architect, Software Engineer</i
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="container-fluid px-0" style="background-color: #f7f7f7">
+        <section class="container-fluid px-0" style="background-color: #f0f0f0">
+          <div class="container py-3 pt-4 pb-4">
+            <div class="row justify-content-center">
+              <div class="col-md-12 col-12 text-left">
+                <h3
+                  class="main-content6 text-left"
+                  style="
+                    color: #af4586;
+                    font-weight: 550;
+                    font-size: 2rem;
+                    padding-top: 1.5rem;
+                    padding-bottom: 0.5rem;
+                    margin-bottom: 0;
+                  "
+                >
+                  Overview
+                </h3>
+                <h3 class="text-left main-content4 pb-4 pt-3">
+                  BDOP (Baggage Delivery Operation Portal) helps passengers
+                  affected by delayed baggage arrange complimentary doorstep
+                  delivery. Passengers can sign up online to bypass waiting at
+                  the baggage belt and have their bags delivered directly to
+                  their accommodation or home.
+                  <b style="font-weight: 550"
+                    >For BDOP 2.0, I designed the admin portal experience for
+                    ground-handling teams, while refining passenger
+                    notifications. My main challenge was translating complex
+                    backend rules into usable operational flows.</b
+                  >
+                </h3>
+              </div>
+            </div>
+
+            <!-- <div class="row mx-0 justify-content-center pb-3 pt-0">
+              <div class="col-md-12 col-12 px-0 text-center">
+                <img
+                  class="images img-fluid"
+                  src="images/Mandai X/5.png"
+                  alt="worm"
+                />
+              </div>
+            </div> -->
+          </div>
+
+          <div class="container pt-0 pb-5" id="confidential-access">
+            <form
+              class="confidential-access"
+              id="confidentialAccessForm"
+              novalidate
+            >
+              <div class="confidential-access__content">
+                <span class="confidential-access__icon" aria-hidden="true"
+                  >🔒</span
+                >
+                <div class="confidential-access__body">
+                  <label
+                    class="confidential-access__label"
+                    for="confidentialPassword"
+                  >
+                    Want to see more? Enter the password from my CV/resume
+                  </label>
+                  <div class="confidential-access__controls">
+                    <input
+                      class="confidential-access__input"
+                      id="confidentialPassword"
+                      name="password"
+                      type="password"
+                      autocomplete="current-password"
+                      placeholder="Enter password"
+                      required
+                    />
+                    <button
+                      class="confidential-access__button"
+                      id="confidentialAccessButton"
+                      type="submit"
+                    >
+                      View case study
+                    </button>
+                  </div>
+                  <p
+                    class="confidential-access__status"
+                    id="confidentialAccessStatus"
+                    role="status"
+                    aria-live="polite"
+                  ></p>
+                </div>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- <section class="container-fluid px-0" style="background-color: #f7f7f7">
+          <div class="container py-3 pt-5">
+            <form
+              class="confidential-access"
+              id="confidentialAccessForm"
+              novalidate
+            >
+              <div class="confidential-access__content">
+                <span class="confidential-access__icon" aria-hidden="true"
+                  >🔒</span
+                >
+                <div class="confidential-access__body">
+                  <label
+                    class="confidential-access__label"
+                    for="confidentialPassword"
+                  >
+                    Want to see more? Enter the password from my CV/resume
+                  </label>
+                  <div class="confidential-access__controls">
+                    <input
+                      class="confidential-access__input"
+                      id="confidentialPassword"
+                      name="password"
+                      type="password"
+                      autocomplete="current-password"
+                      placeholder="Enter password"
+                      required
+                    />
+                    <button
+                      class="confidential-access__button"
+                      id="confidentialAccessButton"
+                      type="submit"
+                    >
+                      View case study
+                    </button>
+                  </div>
+                  <p
+                    class="confidential-access__status"
+                    id="confidentialAccessStatus"
+                    role="status"
+                    aria-live="polite"
+                  ></p>
+                </div>
+              </div>
+            </form>
+          </div>
+        </section> -->
+
+        <section class="container-fluid px-0" style="background-color: #f7f7f7">
+          <div class="container pt-4 pb-4">
+            <div class="row justify-content-center pt-5 pb-0">
+              <div class="col-md-12 col-12 text-left">
+                <div class="case-study-label" id="case-study-01">[ ABOUT ]</div>
+
+                <h2 class="case-study-title">
+                  Streamlining baggage recovery for BDOP 2.0
+                </h2>
+                <div class="row justify-content-center">
+                  <div class="col-md-12 col-12 pt-0 pb-2 text-left">
+                    <h3
+                      class="main-content6 text-left"
+                      style="
+                        color: #af4586;
+                        font-weight: 550;
+                        font-size: 2rem;
+                        padding-top: 1.5rem;
+                        padding-bottom: 0.5rem;
+                        margin-bottom: 0;
+                      "
+                    >
+                      Key Challenges in the Current BDOP System
+                    </h3>
+                  </div>
+                </div>
+                <h3 class="main-content4">
+                  When a flight delay occurs, a chain of actions is set off
+                  across Changi Airport. Ground handlers need to identify the
+                  issue, assess baggage-delivery eligibility, and inform
+                  affected passengers, a process previously reliant on manual
+                  coordination. BDOP 2.0 connects these workflows, automating
+                  appropriate actions while preserving manual controls for
+                  operational exceptions.
+                </h3>
+
+                <!-- <div class="challenge-box-dark">
+                  <div class="challenge-label">THE CHALLENGE 🏁</div>
+                  <div class="challenge-text">
+                    "How might we translate complex scientific concepts into a
+                    simple educational play experience that four-year-olds can
+                    enjoy independently?"
+                  </div>
+                </div> -->
+
+                <!-- <div class="my-4">
+                  <img
+                    class="images img-fluid"
+                    src="images/Mandai X/Mandai Xplq_KV.gif"
+                    alt="Polar Melt Patrol Penguins"
+                    style="width: 100%; border-radius: 12px"
+                  />
+                </div> -->
+              </div>
+            </div>
+
+            <!-- Custom Feature Cards Section -->
+
+            <div class="row justify-content-center my-4 pb-3">
+              <div class="col-md-4 col-12 mb-3 mb-md-0">
+                <div class="cs-card cs-card-light">
+                  <div class="cs-card-number">Passengers</div>
+                  <p class="cs-card-text">
+                    <b
+                      style="
+                        color: #07846b;
+                        font-weight: 550;
+                        font-size: 1.2rem;
+                      "
+                    ></b>
+                    Baggage delays cause uncertainty, and inconsistent
+                    notifications mean passengers are often not updated on the
+                    delivery process.
+                  </p>
+                </div>
+              </div>
+              <div class="col-md-4 col-12 mb-3 mb-md-0">
+                <div class="cs-card cs-card-light">
+                  <div class="cs-card-number">Ground Handlers (GHA)</div>
+                  <p class="cs-card-text">
+                    Monitor flights, activate delay, and baggage delivery
+                    recovery. Much of this work was manual and time-consuming.
+                  </p>
+                </div>
+              </div>
+              <div class="col-md-4 col-12 mb-3 mb-md-0">
+                <div class="cs-card cs-card-light">
+                  <div class="cs-card-number">
+                    Singapore Airlines (SIA)/other airlines
+                  </div>
+                  <p class="cs-card-text">
+                    Because airlines vary in workflows and timing thresholds,
+                    the portal needed to be flexible, starting with Singapore
+                    Airlines (SQ) flights.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="row justify-content-center">
+              <div class="col-md-12 col-12 pt-0 pb-3 text-left">
+                <h3
+                  class="main-content6 text-left"
+                  style="
+                    color: #af4586;
+                    font-weight: 550;
+                    font-size: 2rem;
+                    padding-top: 1.5rem;
+                    padding-bottom: 0.5rem;
+                    margin-bottom: 0;
+                  "
+                >
+                  Our Goals
+                </h3>
+              </div>
+            </div>
+
+            <div class="row justify-content-center my-4 pb-3">
+              <div class="col-md-4 col-12 mb-3 mb-md-0">
+                <div class="cs-card cs-card-light">
+                  <div class="cs-card-number">Eliminate manual guesswork</div>
+                  <p class="cs-card-text">
+                    <b
+                      style="
+                        color: #07846b;
+                        font-weight: 550;
+                        font-size: 1.2rem;
+                      "
+                    ></b>
+                    Leverage backend signals and airline timing thresholds to
+                    enable baggage recovery.
+                  </p>
+                </div>
+              </div>
+              <div class="col-md-4 col-12 mb-3 mb-md-0">
+                <div class="cs-card cs-card-light">
+                  <div class="cs-card-number">Free up ground capacity</div>
+                  <p class="cs-card-text">
+                    Offload repetitive monitoring so GHA teams can focus on
+                    other complex operations.
+                  </p>
+                </div>
+              </div>
+              <div class="col-md-4 col-12 mb-3 mb-md-0">
+                <div class="cs-card cs-card-light">
+                  <div class="cs-card-number">
+                    Build passenger confidence during disruptions
+                  </div>
+                  <p class="cs-card-text">
+                    Deliver timely notifications, self-serve recovery options
+                    the moment a delay happens.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="row justify-content-center">
+              <div class="col-md-12 col-12 pt-0 pb-3 text-left">
+                <h3
+                  class="main-content6 text-left"
+                  style="
+                    color: #af4586;
+                    font-weight: 550;
+                    font-size: 2rem;
+                    padding-top: 1.5rem;
+                    padding-bottom: 0.5rem;
+                    margin-bottom: 0;
+                  "
+                >
+                  Final Outcomes 👍
+                </h3>
+              </div>
+            </div>
+
+            <div class="row justify-content-center my-2 pb-3" id="statsSection">
+              <div class="col-md-4 col-12 mb-3 mb-md-0 outcome-card">
+                <div
+                  class="cs-card cs-card-light"
+                  style="background-color: #fff"
+                >
+                  <div class="cs-card-number outcome-metric">
+                    <span class="counter" data-target="45">45</span>% &rarr;
+                    <span class="counter" data-target="100">100</span>%
+                    <span class="outcome-metric-label"
+                      >Eligible flights automated
+                    </span>
+                  </div>
+                  <p class="cs-card-text">
+                    Shift from reactive, manual flight tracking to reliable,
+                    rule-based triggers.
+                  </p>
+                </div>
+              </div>
+              <div class="col-md-4 col-12 mb-3 mb-md-0 outcome-card">
+                <div
+                  class="cs-card cs-card-light"
+                  style="background-color: #fff"
+                >
+                  <div class="cs-card-number outcome-metric">
+                    <span class="counter" data-target="5">5</span> &rarr;
+                    <span class="counter" data-target="2">2</span>
+                    <span class="outcome-metric-label"
+                      >Ground handlers required</span
+                    >
+                  </div>
+                  <p class="cs-card-text">
+                    Reduced manpower needed to manage baggage recovery.
+                  </p>
+                </div>
+              </div>
+              <div class="col-md-4 col-12 mb-3 mb-md-0 outcome-card">
+                <div
+                  class="cs-card cs-card-light"
+                  style="background-color: #fff"
+                >
+                  <div class="cs-card-number outcome-metric">
+                    <span class="counter" data-target="2" data-prefix="x">x2</span>
+                    <span class="outcome-metric-label"
+                      >Passenger BDOP uptake</span
+                    >
+                  </div>
+                  <p class="cs-card-text">
+                    Delivery sign-ups rose from 10% to 20% post-redesign.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- <div class="pt-1 pb-0">
+              <div class="justify-content-center row">
+                <div class="col-md-12 col-12 pt-0 text-left">
+                  <h3 class="text-left main-content4 pb-1 pt-3">
+                    Integrate automated delay and baggage activation starting
+                    with SIA flights (450 flights/year). Operational Efficiency:
+                    Reduce required GHA staff from 5 to 2 by streamlining manual
+                    processing of delivery orders into automated workflows.
+                  </h3>
+                </div>
+              </div>
+            </div> -->
+
+            <!-- <div class="row justify-content-center pt-3">
+              <div class="col-md-12 col-12 p-1 borderbottom"></div>
+            </div> -->
+            <div class="row justify-content-center pt-3">
+              <div class="col-md-12 col-12 p-1 borderbottom"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="container-fluid px-0" style="background-color: #f7f7f7">
+          <div class="container pt-4 pb-5">
+            <div class="row justify-content-center pt-0 pb-0">
+              <div class="col-md-12 col-12 text-left">
+                <div class="case-study-label mb-5" id="case-study-01">
+                  [ PROCESS ]
+                </div>
+
+                <div class="challenge-box-light">
+                  <div class="challenge-label">THE CHALLENGE 🏁</div>
+                  <div class="challenge-text">
+                    As I was new to airport operations, I needed to understand
+                    how a baggage delay moves through the wider ecosystem while
+                    the requirements continued to evolve.
+                  </div>
+                </div>
+
+                <div class="row justify-content-center my-4 pb-3">
+                  <div class="col-md-4 col-12 mb-3 mb-md-0">
+                    <div class="cs-card cs-card-light">
+                      <div class="cs-card-number">
+                        Turning backend rules into clear interface states
+                      </div>
+                      <p class="cs-card-text">
+                        <b
+                          style="
+                            color: #07846b;
+                            font-weight: 550;
+                            font-size: 1.2rem;
+                          "
+                        ></b>
+                        Because requirements arrived separately in stages, I
+                        synthesised them by breaking the workflow down into
+                        distinct events. This distinction was crucial, as a
+                        delayed flight does not automatically mean BDOP is
+                        active.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="col-md-4 col-12 mb-3 mb-md-0">
+                    <div class="cs-card cs-card-light">
+                      <div class="cs-card-number">
+                        Built lightweight, reusable UI components
+                      </div>
+                      <p class="cs-card-text">
+                        Designed status indicators, editable fields, and modals
+                        that fit seamlessly within the existing interface
+                        without disrupting consistency.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="col-md-4 col-12 mb-3 mb-md-0">
+                    <div class="cs-card cs-card-light">
+                      <div class="cs-card-number">
+                        Redesigned end-to-end admin and passenger flows
+                      </div>
+                      <p class="cs-card-text">
+                        Translated system logic into key screens, custom SIA
+                        workflows, passenger self-service sign-up, and automated
+                        confirmation and feedback emails.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- <h2 class="case-study-title">
+                  Streamlining real-time baggage recovery for BDOP 2.0
+                </h2> -->
+              </div>
+            </div>
+            <div class="row justify-content-center pt-2 pb-4">
+              <div class="col-md-12 col-12 p-1 borderbottom"></div>
+            </div>
+            <aside class="learning-box reveal">
+              <div class="learning-box__eyebrow">What I learned 🔖</div>
+              <h2 class="learning-box__title" id="learning-title">
+                Understanding complex operational systems is crucial for
+                designing effective interfaces.
+              </h2>
+              <ol class="learning-box__list">
+                <li class="learning-box__item">
+                  <span class="learning-box__number"
+                    >01 // Navigating stakeholder requirements</span
+                  >
+                  <p class="learning-box__lesson">
+                    Learned to align with Product Owner to clarify the
+                    requirements before drawing the screen.
+                  </p>
+                </li>
+                <li class="learning-box__item">
+                  <span class="learning-box__number"
+                    >02 // Importance of systems thinking</span
+                  >
+                  <p class="learning-box__lesson">
+                    Think in systems, not just the screen, to connect the
+                    end-to-end dual-sided experiences of ground handlers and
+                    passengers.
+                  </p>
+                </li>
+                <li class="learning-box__item">
+                  <span class="learning-box__number"
+                    >03 // Designing for adaptability & scalability</span
+                  >
+                  <p class="learning-box__lesson">
+                    Design for exceptions, not just the ideal flow. Built-in
+                    flexibility keeps a system scalable for the future as
+                    requirements evolve.
+                  </p>
+                </li>
+              </ol>
+            </aside>
+          </div>
+        </section>
+
+        <div id="fab-button" class="fab-container">
+          <div class="fab">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              height="42px"
+              viewBox="0 -960 960 960"
+              width="42px"
+              fill="gray"
+            >
+              <path
+                d="M480-545.33 287.33-352.67 240-400l240-240 240 240-47.33 47.33L480-545.33Z"
+              />
+            </svg>
+          </div>
+        </div>
+
+        <div
+          class="row justify-content-center pb-5 pt-5"
+          style="background-color: #f7f7f7"
+        >
+          <div class="col-12 text-center pt-5 pb-5">
+            <h3 class="mb-4" style="color: #555; font-size: 18px">
+              View other works 👀
+            </h3>
+            <div class="d-flex gap-3 other-works-list">
+              <a href="Changi Airport.html" class="btn btn-outline-work">Changi Airport: Baggage Delivery Portal v2.0</a>
+              <a href="MandaiX.html" class="btn btn-outline-work">Mandai X: Validating Ranger Buddies App Features</a>
+              <a href="GovTech.html" class="btn btn-outline-work"
+                >GovTech: a11y Playground Branding &amp; UX Testing</a
+              >
+              <a
+                href="Enhancing Fei Yang Band.html"
+                class="btn btn-outline-work"
+                >Enhancing Feel Young (飞扬) Band</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXACT SYNCED FOOTER OUTSIDE CONTAINER STRUCTURE -->
+    <footer class="footer-dark">
+      <div class="container">
+        <div class="footer-text">⤷ Let's create together ⋆.˚</div>
+
+        <div class="social-icons">
+          <a href="mailto:jochanxt@gmail.com" target="_blank">
+            <img src="images/Work/Icon1_Email.svg" alt="Email" />
+          </a>
+          <a href="https://linkedin.com/in/josiechanxt" target="_blank">
+            <img src="images/Work/Icon2_Linkedin.svg" alt="LinkedIn" />
+          </a>
+          <a href="https://instagram.com/jo.cgraphics" target="_blank">
+            <img src="images/Work/Icon3_Instagram.svg" alt="Instagram" />
+          </a>
+        </div>
+
+        <div class="copyright-bar">
+          <p>© 2026 Designed and built by Josie Chan</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var form = document.getElementById("confidentialAccessForm");
+        if (!form) return;
+
+        var input = document.getElementById("confidentialPassword");
+        var button = document.getElementById("confidentialAccessButton");
+        var status = document.getElementById("confidentialAccessStatus");
+        var payloadUrl = "changi-confidential-content.enc";
+
+        function fromBase64(value) {
+          var binary = atob(value);
+          var bytes = new Uint8Array(binary.length);
+          for (var index = 0; index < binary.length; index += 1) {
+            bytes[index] = binary.charCodeAt(index);
+          }
+          return bytes;
+        }
+
+        form.addEventListener("submit", async function (event) {
+          event.preventDefault();
+          status.textContent = "";
+
+          if (!input.value) {
+            status.textContent = "Enter the password to continue.";
+            input.focus();
+            return;
+          }
+
+          if (!window.crypto || !window.crypto.subtle) {
+            status.textContent =
+              "Secure access requires a modern browser and an HTTPS or localhost connection.";
+            return;
+          }
+
+          if (button.disabled) return;
+          var password = input.value;
+          input.value = "";
+          button.disabled = true;
+          status.textContent = "Unlocking case study…";
+
+          try {
+            var response = await fetch(payloadUrl, {
+              cache: "no-store",
+              credentials: "same-origin",
+            });
+            if (!response.ok) {
+              throw new Error("Encrypted content is unavailable.");
+            }
+
+            var payload = await response.json();
+            if (payload.version !== 1 || payload.algorithm !== "AES-GCM" ||
+                payload.kdf !== "PBKDF2-SHA-256" || payload.iterations !== 600000) {
+              throw new Error("Encrypted content is unavailable.");
+            }
+            var keyMaterial = await crypto.subtle.importKey(
+              "raw",
+              new TextEncoder().encode(password),
+              "PBKDF2",
+              false,
+              ["deriveKey"],
+            );
+            var key = await crypto.subtle.deriveKey(
+              {
+                name: "PBKDF2",
+                hash: "SHA-256",
+                salt: fromBase64(payload.salt),
+                iterations: payload.iterations,
+              },
+              keyMaterial,
+              { name: "AES-GCM", length: 256 },
+              false,
+              ["decrypt"],
+            );
+            var plaintext = await crypto.subtle.decrypt(
+              { name: "AES-GCM", iv: fromBase64(payload.iv) },
+              key,
+              fromBase64(payload.ciphertext),
+            );
+
+            password = "";
+            var html = new TextDecoder().decode(plaintext);
+            // Decryption is the only access check; no password or access flag is stored.
+            document.open();
+            document.write(html);
+            document.close();
+
+            // This document is written after the original DOMContentLoaded
+            // event, so the confidential page's transition/reveal handlers
+            // are not guaranteed to run. Ensure their default hidden states
+            // cannot leave a white overlay covering the decrypted content.
+            ["fader", "faderhome"].forEach(function (id) {
+              var overlay = document.getElementById(id);
+              if (overlay) overlay.remove();
+            });
+            document.documentElement.classList.remove("wf-loading");
+            document.querySelectorAll(".reveal").forEach(function (element) {
+              element.classList.add("active");
+            });
+            document.querySelectorAll(".port-card").forEach(function (element) {
+              element.classList.add("revealed");
+            });
+          } catch (error) {
+            password = "";
+            status.textContent =
+              error && error.message === "Encrypted content is unavailable."
+                ? "The protected case study could not be loaded. Please refresh and try again."
+                : "Incorrect password. Please try again.";
+            button.disabled = false;
+            input.focus();
+          }
+        });
+      })();
+
+      function toggleActivityDropdown(btn) {
+        btn.classList.toggle("active");
+        const content = btn.previousElementSibling;
+        if (content.style.maxHeight) {
+          content.style.maxHeight = null;
+        } else {
+          content.style.maxHeight = content.scrollHeight + "px";
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        var fader = document.getElementById("fader");
+
+        function revealPage() {
+          if (fader) {
+            setTimeout(function () {
+              fader.classList.remove("fade-in");
+              fader.classList.add("fade-out");
+            }, 100);
+          }
+        }
+
+        revealPage();
+
+        window.addEventListener("pageshow", function (event) {
+          if (event.persisted) {
+            revealPage();
+          }
+        });
+
+        var anchors = document.getElementsByTagName("a");
+        for (var i = 0; i < anchors.length; i++) {
+          if (
+            anchors[i].hostname === window.location.hostname &&
+            anchors[i].pathname !== window.location.pathname &&
+            anchors[i].target !== "_blank"
+          ) {
+            anchors[i].addEventListener("click", function (event) {
+              event.preventDefault();
+              var href = this.href;
+              if (fader) {
+                fader.classList.remove("fade-out");
+                fader.classList.add("fade-in");
+                setTimeout(function () {
+                  window.location = href;
+                }, 500);
+              } else {
+                window.location = href;
+              }
+            });
+          }
+        }
+
+        // Rolling Number Counter Animation Logic
+        const counters = document.querySelectorAll(".counter");
+        let animated = false;
+
+        function runCounters() {
+          counters.forEach((counter) => {
+            const target = +counter.getAttribute("data-target");
+            const prefix = counter.getAttribute("data-prefix") || "";
+            const suffix = counter.getAttribute("data-suffix") || "";
+            let count = 0;
+            const speed = 70; // lower is faster
+            const increment = target / speed;
+
+            const updateCount = () => {
+              count += increment;
+              if (count < target) {
+                counter.innerText = prefix + Math.ceil(count) + suffix;
+                setTimeout(updateCount, 15);
+              } else {
+                counter.innerText = prefix + target + suffix;
+              }
+            };
+            updateCount();
+          });
+        }
+
+        const statsSection = document.getElementById("statsSection");
+        if (statsSection && "IntersectionObserver" in window) {
+          const observer = new IntersectionObserver(
+            (entries, observer) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting && !animated) {
+                  runCounters();
+                  animated = true;
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.3 },
+          );
+          observer.observe(statsSection);
+        }
+      });
+
+      const fabButton = document.getElementById("fab-button");
+      const SCROLL_THRESHOLD = 300;
+
+      const toggleFabVisibility = () => {
+        if (window.scrollY > SCROLL_THRESHOLD) {
+          fabButton.classList.remove("fab-hidden");
+        } else {
+          fabButton.classList.add("fab-hidden");
+        }
+      };
+
+      window.addEventListener("scroll", toggleFabVisibility);
+
+      fabButton.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth",
+        });
+      });
+
+      function initSliders() {
+        const sliderContainers = document.querySelectorAll(
+          ".image-slider-container",
+        );
+
+        sliderContainers.forEach((container) => {
+          const slides = container.querySelectorAll(".slider-slide");
+          const panels = container.querySelectorAll(".slider-panel");
+          const dotsContainer = container.querySelector(".slider-dots");
+
+          let currentSlide = 0;
+          const totalSlides = slides.length;
+
+          if (dotsContainer) {
+            dotsContainer.innerHTML = "";
+            for (let i = 0; i < totalSlides; i++) {
+              const dot = document.createElement("button");
+              dot.className = "dot" + (i === 0 ? " active" : "");
+              dot.setAttribute("aria-label", `Go to slide ${i + 1}`);
+              dot.addEventListener("click", () => goToSlide(i));
+              dotsContainer.appendChild(dot);
+            }
+          }
+
+          function updateSlider() {
+            slides.forEach((slide, idx) =>
+              slide.classList.toggle("active", idx === currentSlide),
+            );
+            panels.forEach((panel, idx) =>
+              panel.classList.toggle("active", idx === currentSlide),
+            );
+
+            const activeSlide = slides[currentSlide];
+            const leftArrow = activeSlide.querySelector(".slider-arrow-left");
+            const rightArrow = activeSlide.querySelector(".slider-arrow-right");
+
+            if (leftArrow)
+              leftArrow.style.visibility =
+                currentSlide === 0 ? "hidden" : "visible";
+            if (rightArrow)
+              rightArrow.style.visibility =
+                currentSlide === totalSlides - 1 ? "hidden" : "visible";
+
+            if (dotsContainer) {
+              const dots = dotsContainer.querySelectorAll(".dot");
+              dots.forEach((dot, idx) =>
+                dot.classList.toggle("active", idx === currentSlide),
+              );
+            }
+          }
+
+          function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+              currentSlide++;
+              updateSlider();
+            }
+          }
+
+          function previousSlide() {
+            if (currentSlide > 0) {
+              currentSlide--;
+              updateSlider();
+            }
+          }
+
+          function goToSlide(index) {
+            currentSlide = index;
+            updateSlider();
+          }
+
+          container
+            .querySelectorAll(".slider-arrow-left")
+            .forEach((btn) => btn.addEventListener("click", previousSlide));
+          container
+            .querySelectorAll(".slider-arrow-right")
+            .forEach((btn) => btn.addEventListener("click", nextSlide));
+
+          updateSlider();
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", initSliders);
+    </script>
+
+    <script
+      src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
+      integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js"
+      integrity="sha384-ApNbgh9B+Y1QXtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js"
+      integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
+      crossorigin="anonymous"
+    ></script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        var fader = document.getElementById("faderhome");
+
+        function revealPage() {
+          if (fader) {
+            setTimeout(function () {
+              fader.classList.remove("fade-in");
+              fader.classList.add("fade-out");
+            }, 100);
+          }
+        }
+
+        revealPage();
+
+        window.addEventListener("pageshow", function (event) {
+          if (event.persisted) {
+            revealPage();
+          }
+        });
+
+        var anchors = document.getElementsByTagName("a");
+        for (var i = 0; i < anchors.length; i++) {
+          if (
+            anchors[i].hostname === window.location.hostname &&
+            anchors[i].pathname !== window.location.pathname &&
+            anchors[i].target !== "_blank"
+          ) {
+            anchors[i].addEventListener("click", function (event) {
+              event.preventDefault();
+              var href = this.href;
+              if (fader) {
+                fader.classList.remove("fade-out");
+                fader.classList.add("fade-in");
+                setTimeout(function () {
+                  window.location = href;
+                }, 500);
+              } else {
+                window.location = href;
+              }
+            });
+          }
+        }
+
+        var revealTargets = document.querySelectorAll(".reveal, .port-card");
+        if ("IntersectionObserver" in window) {
+          var revealObserver = new IntersectionObserver(
+            function (entries, observer) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add(
+                    entry.target.classList.contains("port-card")
+                      ? "revealed"
+                      : "active",
+                  );
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            {
+              root: null,
+              rootMargin: "0px 0px -80px 0px",
+              threshold: 0.15,
+            },
+          );
+
+          revealTargets.forEach(function (target) {
+            revealObserver.observe(target);
+          });
+        } else {
+          revealTargets.forEach(function (target) {
+            target.classList.add(
+              target.classList.contains("port-card") ? "revealed" : "active",
+            );
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

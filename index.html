@@ -52,10 +52,14 @@
         color: #007bff;
         pointer-events: none;
         z-index: 99999;
-        transform: translate(-50%, -50%) scale(0);
+        translate: calc(var(--cursor-x, -100px) - 50%)
+          calc(var(--cursor-y, -100px) - 50%);
+        transform: scale(0);
         transition:
-          transform 0.2s cubic-bezier(0.25, 1, 0.5, 1),
+          transform 0.18s cubic-bezier(0.25, 1, 0.5, 1),
           color 0.2s ease;
+        will-change: translate, transform;
+        contain: layout style paint;
         mix-blend-mode: normal;
       }
 
@@ -69,11 +73,11 @@
       }
 
       .custom-cursor.active {
-        transform: translate(-50%, -50%) scale(1);
+        transform: scale(1);
       }
 
       .custom-cursor.active.pressed {
-        transform: translate(-50%, -50%) scale(1.2);
+        transform: scale(1.2);
       }
 
       /* Each project uses its border colour for the custom cursor. */
@@ -210,10 +214,10 @@
       }
 
       .hero-subtitle {
-        font-size: 1.5rem;
+        font-size: 1.4rem;
         color: #555;
         font-weight: 400;
-        max-width: 620px;
+        max-width: 600px;
         line-height: 1.4;
         letter-spacing: -0.03rem;
         margin-bottom: 0;
@@ -250,7 +254,7 @@
 
       /* Portfolio Cards */
       .port-card {
-        margin-bottom: 1.5rem;
+        margin-bottom: 2rem;
         /* Initial state for scroll reveal animation */
         opacity: 0;
         transform: translateY(50px);
@@ -269,37 +273,68 @@
       .port-card a {
         text-decoration: none;
         color: inherit;
-        display: block;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        padding: 0.75rem 0.75rem 1.25rem;
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.96);
+        border: 1px solid #eaeaea;
+        border-radius: 16px;
+        box-shadow: 0 4px 16px rgba(26, 26, 26, 0.05);
+        transition:
+          transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+          border-color 0.24s ease,
+          box-shadow 0.24s ease;
+        will-change: transform;
+        transform: translate3d(0, 0, 0);
+        backface-visibility: hidden;
+      }
+
+      .port-card a:hover {
+        color: inherit;
+        text-decoration: none;
+        transform: translate3d(0, -8px, 0);
+        border-color: #eaeaea;
+        box-shadow: 0 14px 30px rgba(26, 26, 26, 0.08);
+      }
+
+      .port-card a:focus-visible {
+        outline: 3px solid rgba(0, 123, 255, 0.24);
+        outline-offset: 3px;
       }
 
       .img-wrapper {
         overflow: hidden;
-        border-radius: 16px;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        border-radius: 11px;
+        box-shadow: none;
         background-color: #f4f4f4;
-        margin-bottom: 1rem;
-        aspect-ratio: 4/3;
-        border-width: 3px;
-        border-style: solid;
+        margin-bottom: 0.75rem;
+        aspect-ratio: 1600 / 980;
+        border: 1px solid #eaeaea;
       }
 
       .img-wrapper img {
         width: 100%;
         height: 100%;
         object-fit: cover;
-        transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        transform: translateZ(0) scale(1);
+        transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: transform;
+        backface-visibility: hidden;
       }
 
-      .port-card:hover .img-wrapper img {
-        transform: scale(1.1);
+      .port-card a:hover .img-wrapper img {
+        transform: translateZ(0) scale(1.08);
       }
 
       /* Compact links to the creative-work collections. */
       .creative-work-card .img-wrapper {
-        border: 0;
-        border-radius: 12px;
+        border: 1px solid #ffffff;
+        border-radius: 11px;
         box-shadow: none;
-        background-color: transparent;
+        background-color: #ffffff;
+        aspect-ratio: 4 / 3;
       }
 
       .creative-work-card > a {
@@ -308,43 +343,7 @@
       }
 
       .creative-work-card > a::before {
-        content: "";
-        position: absolute;
-        top: 35%;
-        left: 50%;
-        width: 80%;
-        aspect-ratio: 1;
-        z-index: -1;
-        border-radius: 50%;
-        background: repeating-conic-gradient(
-          rgba(0, 123, 255, 0.12) 0deg 7deg,
-          transparent 7deg 17deg
-        );
-        -webkit-mask-image: radial-gradient(
-          circle,
-          #000 0 30%,
-          rgba(0, 0, 0, 0.7) 50%,
-          rgba(0, 0, 0, 0.3) 72%,
-          rgba(0, 0, 0, 0) 100%
-        );
-        mask-image: radial-gradient(
-          circle,
-          #000 0 30%,
-          rgba(0, 0, 0, 0.7) 50%,
-          rgba(0, 0, 0, 0.3) 72%,
-          rgba(0, 0, 0, 0) 100%
-        );
-        opacity: 0;
-        transform: translate(-50%, -50%) scale(0.75) rotate(-12deg);
-        transition:
-          opacity 0.45s ease,
-          transform 0.7s ease;
-        pointer-events: none;
-      }
-
-      .creative-work-card > a:hover::before {
-        opacity: 1;
-        transform: translate(-50%, -50%) scale(1) rotate(12deg);
+        content: none;
       }
 
       /* Creative collections are grouped in a distinct, soft-gray panel. */
@@ -371,9 +370,10 @@
       }
 
       .project-title {
-        font-size: 1.5rem;
+        font-size: 1.3rem;
         font-weight: 600;
         margin-bottom: 0.75rem;
+        padding: 0 0.5rem;
         color: #303030;
         letter-spacing: -0.02rem;
       }
@@ -383,20 +383,29 @@
         flex-wrap: wrap;
         gap: 8px;
         margin-bottom: 1rem;
+        padding: 0 0.5rem;
       }
 
       .tag {
-        padding: 4px 12px;
+        padding: 4px 10px;
         border-radius: 20px;
-        font-size: 0.85rem;
+        font-size: 0.78rem;
         font-weight: 500;
         color: #ffffff;
       }
 
       .project-desc {
-        color: #666;
-        font-size: 1rem;
-        line-height: 1.3;
+        color: #555;
+        font-size: 0.95rem;
+        line-height: 1.45;
+        margin: 0;
+        padding: 0 0.5rem;
+      }
+
+      @media (max-width: 767.98px) {
+        .port-card a {
+          padding: 0.625rem 0.625rem 1.125rem;
+        }
       }
 
       /* Page Transition */
@@ -424,6 +433,7 @@
       .container-fluid {
         flex: 1 0 auto;
         position: relative;
+        isolation: isolate;
         z-index: 10;
         background-color: #f7f7f7;
         background-image: url("images/Dots.svg");
@@ -434,6 +444,27 @@
         border-bottom-left-radius: 80px;
         border-bottom-right-radius: 80px;
         overflow: hidden;
+      }
+
+      /* Canvas replacement for Dots.svg; JS keeps the grid fixed while the
+         nearby dots bend gently away from the pointer. */
+      .container-fluid.dots-warp-ready {
+        background-image: none;
+      }
+
+      .dots-warp-canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      .container-fluid > *:not(.dots-warp-canvas) {
+        position: relative;
+        z-index: 1;
       }
 
       .footer-dark {
@@ -530,6 +561,16 @@
           background-attachment: fixed;
         }
       }
+
+      @media (prefers-reduced-motion: reduce) {
+        .container-fluid.dots-warp-ready {
+          background-image: url("images/Dots.svg");
+        }
+
+        .dots-warp-canvas {
+          display: none;
+        }
+      }
     </style>
     <link rel="stylesheet" href="site-shell.css" />
   </head>
@@ -612,14 +653,37 @@
 
         <div class="row pt-4" data-custom-circle-cursor>
           <div class="col-md-6 port-card pr-md-4">
+            <a href="Changi Airport.html" data-cursor-color="#AF4586">
+              <div class="img-wrapper" style="border-color: #ffffff">
+                <img
+                  src="images/Changi Airport/Changi_Thumbnail.png"
+                  alt="Placeholder for the Changi Airport project"
+                />
+              </div>
+              <h3 class="project-title">Changi Airport: Baggage Delivery Portal 2.0</h3>
+              <div class="tag-container">
+                <span class="tag" style="background: #AF4586">UI/UX</span>
+                <span class="tag" style="background: #AF4586"
+                  >B2B Operational Tool</span
+                >
+                <span class="tag" style="background: #AF4586">2026</span>
+              </div>
+              <p class="project-desc">
+                Streamlined v2.0 UI screens and ground operational workflows to
+                reduce manual overhead and optimise baggage handling efficiency.
+              </p>
+            </a>
+          </div>
+
+          <div class="col-md-6 port-card pl-md-4">
             <a href="MandaiX.html" data-cursor-color="#07846b">
-              <div class="img-wrapper" style="border-color: #07846b">
+              <div class="img-wrapper" style="border-color: #ffffff">
                 <img
                   src="images/Mandai X/Mandai X_Thumbnail.jpg"
                   alt="Mandai X"
                 />
               </div>
-              <h3 class="project-title">Mandai X Ranger Buddies</h3>
+              <h3 class="project-title">Mandai X: Creation of Co-Explorer Feature</h3>
               <div class="tag-container">
                 <span class="tag" style="background: #07846b">UI/UX</span>
                 <span class="tag" style="background: #07846b"
@@ -631,19 +695,19 @@
                 <span class="tag" style="background: #07846b">2026</span>
               </div>
               <p class="project-desc">
-                Led the end-to-end design of a "phygital" mission from concept
-                to launch and validated app features through rapid prototyping
-                and on-site testing.
+                Led end-to-end UX design for the Ranger Buddies co-explorer feature, validating prototypes at the Zoo and presented insights to the CEO.
               </p>
             </a>
           </div>
+        </div>
 
-          <div class="col-md-6 port-card pl-md-4">
+        <div class="row pt-0" data-custom-circle-cursor>
+          <div class="col-md-6 port-card pr-md-4">
             <a href="GovTech.html" data-cursor-color="#715ad8">
-              <div class="img-wrapper" style="border-color: #715ad8">
+              <div class="img-wrapper" style="border-color: #ffffff">
                 <img src="images/Govtech_Thumbnail.jpg" alt="GovTech" />
               </div>
-              <h3 class="project-title">GovTech a11y Playground</h3>
+              <h3 class="project-title">GovTech: a11y Playground Branding & UX Testing</h3>
               <div class="tag-container">
                 <span class="tag" style="background: #715ad8">UI/UX</span>
                 <span class="tag" style="background: #715ad8"
@@ -661,12 +725,10 @@
               </p>
             </a>
           </div>
-        </div>
 
-        <div class="row pt-0" data-custom-circle-cursor>
-          <div class="col-md-6 port-card pr-md-4">
+          <div class="col-md-6 port-card pl-md-4">
             <a href="Enhancing Fei Yang Band.html" data-cursor-color="#d63d3f">
-              <div class="img-wrapper" style="border-color: #d63d3f">
+              <div class="img-wrapper" style="border-color: #ffffff">
                 <img
                   src="images/Enhancing Feel Young/Feel Young_Thumbnail_White.jpg"
                   alt="Feel Young Band"
@@ -684,35 +746,8 @@
                 <span class="tag" style="background: #d63d3f">2025</span>
               </div>
               <p class="project-desc">
-                Co-designed with a local senior band to create a brand identity
-                that elevates their public image, represents their spirit and
-                deepens audience connection.
-              </p>
-            </a>
-          </div>
-
-          <div class="col-md-6 port-card pl-md-4">
-            <a href="TheBeeCrisis.html" data-cursor-color="#dd8203">
-              <div class="img-wrapper" style="border-color: #dd8203">
-                <img
-                  src="images/The Bee Crisis/TheBeeCrisis_Thumbnail.jpg"
-                  alt="The Bee Crisis"
-                />
-              </div>
-              <h3 class="project-title">The Bee Crisis</h3>
-              <div class="tag-container">
-                <span class="tag" style="background: #dd8203"
-                  >Data Visualisation</span
-                >
-                <span class="tag" style="background: #dd8203"
-                  >Storytelling</span
-                >
-                <span class="tag" style="background: #dd8203">2025</span>
-              </div>
-              <p class="project-desc">
-                Created visual narratives on bee population decline through
-                graphic storytelling, featured during Singapore Design Week
-                2025.
+                Co-designed a brand identity with a local senior band, 
+                elevating their public image and audience connection.
               </p>
             </a>
           </div>
@@ -936,13 +971,183 @@
           projectObserver.observe(card);
         });
 
+        // Rebuild Dots.svg as a responsive canvas so the grid can warp.
+        var dotsArea = document.querySelector("body > .container-fluid");
+        var canWarpDots =
+          window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+          !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        if (dotsArea && canWarpDots) {
+          var dotsCanvas = document.createElement("canvas");
+          var dotsContext = dotsCanvas.getContext("2d");
+          var dotsPointer = {
+            clientX: -1000,
+            clientY: -1000,
+            active: false,
+          };
+          var dotsAnimationFrame = null;
+          var dotsNeedsResize = true;
+
+          dotsCanvas.className = "dots-warp-canvas";
+          dotsCanvas.setAttribute("aria-hidden", "true");
+          dotsArea.insertBefore(dotsCanvas, dotsArea.firstChild);
+          dotsArea.classList.add("dots-warp-ready");
+
+          function positionDotsCanvas() {
+            var areaRect = dotsArea.getBoundingClientRect();
+            var pinnedOffset = Math.max(
+              0,
+              Math.min(-areaRect.top, dotsArea.offsetHeight - window.innerHeight),
+            );
+            dotsCanvas.style.transform =
+              "translate3d(0," + pinnedOffset + "px,0)";
+          }
+
+          function resizeDotsCanvas() {
+            var canvasRect = dotsCanvas.getBoundingClientRect();
+            var pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+
+            dotsCanvas.width = Math.round(canvasRect.width * pixelRatio);
+            dotsCanvas.height = Math.round(canvasRect.height * pixelRatio);
+            dotsContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+            dotsNeedsResize = false;
+          }
+
+          function drawDots() {
+            if (dotsNeedsResize) resizeDotsCanvas();
+
+            var canvasRect = dotsCanvas.getBoundingClientRect();
+            var width = canvasRect.width;
+            var height = canvasRect.height;
+            var svgScale =
+              window.innerWidth <= 991
+                ? 1000 / 1882.46
+                : (width * 0.7) / 1882.46;
+            var spacing = 41.84 * svgScale;
+            var dotRadius = Math.max(1.3, 2.45 * svgScale);
+            var warpRadius = 110;
+            var maxShift = 8;
+            var pointerX = dotsPointer.clientX - canvasRect.left;
+            var pointerY = dotsPointer.clientY - canvasRect.top;
+
+            dotsContext.clearRect(0, 0, width, height);
+            dotsContext.fillStyle = "#e8e8e8";
+
+            var firstViewportX = 19.71 * svgScale;
+            var firstViewportY = 18.42 * svgScale;
+            var startX =
+              firstViewportX +
+              Math.floor((canvasRect.left - firstViewportX) / spacing) * spacing;
+            var startY =
+              firstViewportY +
+              Math.floor((canvasRect.top - firstViewportY) / spacing) * spacing;
+
+            for (
+              var viewportY = startY;
+              viewportY < canvasRect.bottom + spacing;
+              viewportY += spacing
+            ) {
+              for (
+                var viewportX = startX;
+                viewportX < canvasRect.right + spacing;
+                viewportX += spacing
+              ) {
+                var x = viewportX - canvasRect.left;
+                var y = viewportY - canvasRect.top;
+                var blueInfluence = 0;
+
+                if (dotsPointer.active) {
+                  var dx = x - pointerX;
+                  var dy = y - pointerY;
+                  var distance = Math.sqrt(dx * dx + dy * dy);
+
+                  if (distance > 0 && distance < warpRadius) {
+                    var influence = 1 - distance / warpRadius;
+                    var easedInfluence = influence * influence;
+                    var shift = maxShift * easedInfluence;
+                    x += (dx / distance) * shift;
+                    y += (dy / distance) * shift;
+                    blueInfluence = easedInfluence;
+                  }
+                }
+
+                dotsContext.beginPath();
+                dotsContext.arc(x, y, dotRadius, 0, Math.PI * 2);
+                dotsContext.fillStyle = "#e8e8e8";
+                dotsContext.fill();
+
+                if (blueInfluence > 0) {
+                  dotsContext.fillStyle =
+                    "rgba(0, 123, 255, " + 0.3 * blueInfluence + ")";
+                  dotsContext.fill();
+                }
+              }
+            }
+
+            dotsAnimationFrame = null;
+          }
+
+          function requestDotsDraw() {
+            if (!dotsAnimationFrame) {
+              dotsAnimationFrame = window.requestAnimationFrame(drawDots);
+            }
+          }
+
+          dotsArea.addEventListener("pointerenter", function (event) {
+            dotsPointer.active = true;
+            dotsPointer.clientX = event.clientX;
+            dotsPointer.clientY = event.clientY;
+            requestDotsDraw();
+          });
+
+          dotsArea.addEventListener("pointermove", function (event) {
+            dotsPointer.clientX = event.clientX;
+            dotsPointer.clientY = event.clientY;
+            requestDotsDraw();
+          });
+
+          dotsArea.addEventListener("pointerleave", function () {
+            dotsPointer.active = false;
+            requestDotsDraw();
+          });
+
+          window.addEventListener(
+            "scroll",
+            function () {
+              positionDotsCanvas();
+              requestDotsDraw();
+            },
+            { passive: true },
+          );
+
+          window.addEventListener("resize", function () {
+            dotsNeedsResize = true;
+            positionDotsCanvas();
+            requestDotsDraw();
+          });
+
+          positionDotsCanvas();
+          requestDotsDraw();
+        }
+
         // Interactive Dynamic Circle Cursor Implementation
         var cursor = document.getElementById("customCursor");
         var projectLinks = document.querySelectorAll(".port-card a");
+        var cursorFrame = null;
+        var cursorX = -100;
+        var cursorY = -100;
 
         document.addEventListener("mousemove", function (e) {
-          cursor.style.left = e.clientX + "px";
-          cursor.style.top = e.clientY + "px";
+          cursorX = e.clientX;
+          cursorY = e.clientY;
+
+          if (!cursorFrame) {
+            cursorFrame = window.requestAnimationFrame(function () {
+              cursor.style.setProperty("--cursor-x", cursorX + "px");
+              cursor.style.setProperty("--cursor-y", cursorY + "px");
+              cursorFrame = null;
+            });
+          }
         });
 
         document.addEventListener("mousedown", function () {
