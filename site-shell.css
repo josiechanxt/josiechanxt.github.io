@@ -1,6 +1,14 @@
 /* Shared mobile navigation and footer.
    Keep this stylesheet last in <head> so page-level styles cannot make the
-   site shell drift between pages. Desktop presentation remains page-owned. */
+   site shell drift between pages. Desktop layout remains page-owned. */
+
+/* index.html requests 500 but loads only Caveat 400 and 700, so its footer
+   renders at 400. Use that weight explicitly, including on pages loading 500. */
+.footer-dark .footer-text {
+  font-family: "Caveat", cursive;
+  font-weight: 400;
+}
+
 @media (max-width: 991.98px) {
   .navbar.navbar-expand-lg {
     box-sizing: border-box;
@@ -116,7 +124,6 @@
     color: #f0f0f0;
     font-family: "Caveat", cursive;
     font-size: clamp(2.35rem, 10.5vw, 3.8rem);
-    font-weight: 500;
     line-height: 1.1;
   }
 
@@ -144,5 +151,74 @@
 
   .footer-dark .copyright-bar p {
     margin-bottom: 0;
+  }
+}
+
+/* Project introductions follow Enhancing Feel Young's mobile overview spacing. */
+@media (max-width: 768px) {
+  :is(.project-overview, #mainContentStart).container-fluid {
+    padding: 3rem 31px !important;
+  }
+
+  :is(.project-overview, #mainContentStart) > .container {
+    padding: 1.5rem 1.25rem !important;
+  }
+
+  .container-fluid:has(> .project-overview.container) {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  /* Older case studies place the overview directly in a single container. */
+  :is(.project-overview, #mainContentStart).container {
+    max-width: none;
+    padding: 4.5rem max(calc(31px + 1.25rem), calc((100% - 540px) / 2 + 1.25rem)) !important;
+  }
+
+  .project-overview.container > .row > .col-md-10 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  :is(.project-overview, #mainContentStart) .row {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  :is(.project-overview, #mainContentStart) .col-12 {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+}
+
+/* Bootstrap expands containers at 768px, within the mobile spacing range. */
+@media (min-width: 768px) and (max-width: 768px) {
+  :is(.project-overview, #mainContentStart).container {
+    padding-left: calc(31px + 1.25rem) !important;
+    padding-right: calc(31px + 1.25rem) !important;
+  }
+}
+
+.overview-mobile-divider {
+  display: none;
+}
+
+/* Match Changi Airport's 6rem total space below the final project link. */
+@media (max-width: 768px) {
+  .other-works-section {
+    padding-bottom: 3rem !important;
+  }
+
+  .other-works-section > .col-12 {
+    padding-bottom: 3rem !important;
+  }
+}
+
+@media (max-width: 768px) {
+  :is(.main-work-overview, body:has(.hero-changi-section) #mainContentStart) > .container > .row > .col-12 > hr {
+    display: block;
+    border-top: 1px solid #e0e0e0;
+    margin-top: 3rem !important;
+    margin-bottom: 3rem !important;
   }
 }

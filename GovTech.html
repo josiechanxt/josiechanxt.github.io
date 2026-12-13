@@ -241,6 +241,10 @@
         border-radius: 12px;
       }
 
+      .bordered-image {
+        border: 1px solid #eaeaea;
+      }
+
       .visual-aid-caption {
         margin: 0 0 0.5rem;
         color: #715ad8;
@@ -991,6 +995,12 @@
         font-weight: 550;
       }
 
+      @media (min-width: 768px) {
+        .findings-column-divider {
+          border-right: 1px solid #c3b5f7;
+        }
+      }
+
       /* Responsive adjustments for mobile */
       @media (max-width: 600px) {
         .bottom-grid {
@@ -1193,7 +1203,7 @@
         </div>
       </div>
 
-      <section id="mainContentStart" class="container-fluid py-5" style="background-color: #f7f7f7">
+      <section id="mainContentStart" class="container-fluid py-5 project-overview main-work-overview" style="background-color: #f7f7f7">
         <div class="container pt-4 pb-4">
           <div class="row">
             <div class="col-12 text-left">
@@ -1220,7 +1230,7 @@
                 <div
                   class="col-md-6 col-12 pr-md-5 text-left d-flex flex-column justify-content-center"
                 >
-                  <h3 class="hero-purple-quote">
+                  <h3 class="hero-purple-quote how-might-we-intro">
                     “How can we empower digital professionals to build more
                     accessible and inclusive digital services?”
                   </h3>
@@ -1660,7 +1670,7 @@
                 <div class="row mx-0 justify-content-center pb-3 pt-0">
                   <div class="col-md-12 col-12 px-0 text-center">
                     <img
-                      class="images img-fluid"
+                      class="images img-fluid bordered-image"
                       src="images/GovTech/9.gif"
                       alt="a11y Playground interface preview"
                     />
@@ -2150,7 +2160,7 @@
             <div class="row mx-0 justify-content-center pb-3 pt-0">
               <div class="col-md-12 col-12 px-0 text-center">
                 <img
-                  class="images-light img-fluid"
+                  class="images-light img-fluid bordered-image"
                   src="images/GovTech/Pic5.gif"
                   alt="a11y Playground interface preview"
                 />
@@ -2387,8 +2397,7 @@
                     <div class="row no-gutters align-items-stretch">
                       <!-- Column 1 -->
                       <div
-                        class="col-md-6 p-4 p-md-5"
-                        style="border-right: 1px solid #c3b5f7"
+                        class="col-md-6 p-4 p-md-5 findings-column-divider"
                       >
                         <div class="d-flex align-items-start">
                           <span
@@ -2494,7 +2503,7 @@
                 <div class="row mx-0 justify-content-center pb-3 pt-0">
                   <div class="col-md-12 col-12 px-0 text-center">
                     <img
-                      class="images-light img-fluid"
+                      class="images-light img-fluid bordered-image"
                       src="images/GovTech/15.png"
                       alt="a11y Playground interface preview"
                     />
@@ -2655,7 +2664,7 @@
                 </div>
 
                 <div
-                  class="row justify-content-center pb-5 pt-5"
+                  class="row justify-content-center pb-5 pt-5 other-works-section"
                   style="background-color: #f7f7f7"
                 >
                   <div class="col-12 text-center pt-5 pb-5">

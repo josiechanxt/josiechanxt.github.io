@@ -394,6 +394,10 @@
         grid-template-columns: 1fr;
       }
 
+      .finding-two-media-row {
+        row-gap: 2rem;
+      }
+
       .finding-four-media {
         grid-template-columns: 1fr;
         grid-template-rows: auto auto auto;
@@ -1689,6 +1693,12 @@
       margin: 0;
     }
 
+    .co-explorer-journey-item .finding-one-media__label {
+      min-height: 2.4em;
+      margin-bottom: 0.6375rem;
+      white-space: normal;
+    }
+
     .co-explorer-journey-image {
       display: block;
       width: 100%;
@@ -2037,6 +2047,20 @@
         gap: 1rem;
       }
 
+      .co-explorer-journey-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .co-explorer-journey-item .finding-one-media__label {
+        min-height: 0;
+      }
+
+      .co-explorer-journey-image {
+        width: 80%;
+        margin-inline: auto;
+      }
+
       .co-explorer-step-card__image {
         width: 96px;
         flex-basis: 96px;
@@ -2183,6 +2207,7 @@
 
     .activity-screen-scroll-wrap {
       position: relative;
+      overflow: hidden;
     }
 
     .activity-screen-scroll-wrap::before,
@@ -2199,22 +2224,14 @@
     }
 
     .activity-screen-scroll-wrap::before {
-      left: 0;
+      /* Overlap the clipped edge to cover fractional-pixel rendering seams. */
+      left: -1px;
       background: linear-gradient(90deg, #f7f7f7 12%, rgba(247, 247, 247, 0));
     }
 
     .activity-screen-scroll-wrap::after {
-      right: 0;
-      background: linear-gradient(90deg, rgba(247, 247, 247, 0), #f7f7f7 88%);
-    }
-
-    /* Prevent a sub-pixel seam from exposing the wide journey-map image beside the fades. */
-    .co-explorer-journey-map-showcase .activity-screen-scroll-wrap::before {
-      left: -1px;
-    }
-
-    .co-explorer-journey-map-showcase .activity-screen-scroll-wrap::after {
       right: -1px;
+      background: linear-gradient(90deg, rgba(247, 247, 247, 0), #f7f7f7 88%);
     }
 
     .activity-screen-scroll-wrap.has-more-left::before,
@@ -2811,7 +2828,7 @@
       </div>
     </div>
 
-    <section class="container-fluid py-5" id="mainContentStart" style="background-color: #f7f7f7;">
+    <section class="container-fluid py-5 project-overview main-work-overview" id="mainContentStart" style="background-color: #f7f7f7;">
       <div class="container pt-4 pb-4">
         <div class="row">
           <div class="col-12 text-left">
@@ -2870,7 +2887,7 @@
             </div>
 
             <!-- Divider Line -->
-            <!-- <hr style="border-top: 1px solid #e0e0e0; margin-top: 1rem; margin-bottom: 3rem;" /> -->
+            <hr class="overview-mobile-divider" />
 
             <!-- Bottom Metadata Row: Timeline & Team -->
             <div class="row">
@@ -3256,7 +3273,7 @@
             </div>
           </div>
 
-          <div class="row pb-4 pt-2">
+          <div class="row finding-two-media-row pb-4 pt-2">
             <div class="col-md-3 col-6 finding-two-media__item">
               <div class="finding-one-media__label">Option 1: Physical vest</div>
               <img class="finding-two-media__image" src="images/Mandai X/Finding 2_1.png"

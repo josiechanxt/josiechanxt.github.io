@@ -4,6 +4,31 @@ body.design-venture-page .main-scroll-container .container-fluid {
   background-color: #f7f7f7;
 }
 
+/* Use the main project pages' mobile content padding and grid alignment. */
+@media (max-width: 768px) {
+  body.design-venture-page .main-scroll-container .container {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  body.design-venture-page .main-scroll-container .row {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  body.design-venture-page .main-scroll-container :is(.col-12, .col-md-12) {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  body.design-venture-page .main-scroll-container .col-11 {
+    flex: 0 0 100%;
+    max-width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
 /* Match the centered 10-column content rail used by the main project pages. */
 @media (min-width: 769px) {
   body.design-venture-page .main-scroll-container .container {
